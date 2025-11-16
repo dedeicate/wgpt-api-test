@@ -1,0 +1,2126 @@
+{
+	"info": {
+		"_postman_id": "f678e5cf-cd5d-4531-9ed1-a978755e3d33",
+		"name": "物管平台",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "登录",
+			"item": [
+				{
+					"name": "初始化登录",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"登录初始化验证\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"    var jsonData = pm.response.json();\r",
+									"    pm.expect(jsonData.code).to.eql(\"1\");\r",
+									"    pm.expect(jsonData.message).to.eql(\"yes\")\r",
+									"});\r",
+									"\r",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{url}}{{dl}}v4/web/initLogin",
+							"host": [
+								"{{url}}{{dl}}v4"
+							],
+							"path": [
+								"web",
+								"initLogin"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "用户登录-正常流程",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"pm.test(\"登录成功\", function () {\r",
+									"    var jsonData = pm.response.json();\r",
+									"    pm.expect(jsonData.code).to.eql('1');\r",
+									"    pm.expect(jsonData.message).to.eql('Login is success');\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "content-type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"forYts\":false,\r\n    \"password\":\"ljb4017.\",\r\n    \"service\":\"https%3A%2F%2Festate-qa.xudc.com%2Ffront-estate-management-web%2Fquality%2Fmanual-push-list%3FquestionnaireId%3D1134787261716824169%26questionnaireName%3D%25E6%2599%25BA%25E6%2585%25A7%25E7%2589%25A9%25E7%25AE%25A1%25E6%25BB%25A1%25E6%2584%258F%25E5%25BA%25A6%25E8%25B0%2583%25E6%259F%25A5%25E9%2597%25AE%25E5%258D%25B7%25EF%25BC%2588%25E8%25A2%25AB%25E5%258A%25A8%25E8%25A7%25A6%25E7%2582%25B9%25EF%25BC%258920250729095926%26ticket%3DST-106-fLErTarkXQ0MeeAWTc5w61jdmSY-minerva%26ticket%3DST-110-opyj6B9-Mv9MWlZ3K2aLFtklGlU-minerva%26ticket%3DST-113-vLrVqDZlmZ0TPlGTxlC2FePQa94-minerva\",\r\n    \"sysCode\":\"\",\r\n    \"userName\":\"lujunbo\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}{{dl}}newLogin",
+							"host": [
+								"{{url}}{{dl}}newLogin"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "用户登录-异常流程",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"pm.test(\"登录失败\", function () {\r",
+									"    var jsonData = pm.response.json();\r",
+									"    pm.expect(jsonData.code).to.eql('3002');\r",
+									"    pm.expect(jsonData.message).to.eql('账号或密码错误');\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "content-type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"forYts\":false,\r\n    \"password\":\"l123\",\r\n    \"service\":\"https%3A%2F%2Festate-qa.xudc.com%2Ffront-estate-management-web%2Fquality%2Fmanual-push-list%3FquestionnaireId%3D1134787261716824169%26questionnaireName%3D%25E6%2599%25BA%25E6%2585%25A7%25E7%2589%25A9%25E7%25AE%25A1%25E6%25BB%25A1%25E6%2584%258F%25E5%25BA%25A6%25E8%25B0%2583%25E6%259F%25A5%25E9%2597%25AE%25E5%258D%25B7%25EF%25BC%2588%25E8%25A2%25AB%25E5%258A%25A8%25E8%25A7%25A6%25E7%2582%25B9%25EF%25BC%258920250729095926%26ticket%3DST-106-fLErTarkXQ0MeeAWTc5w61jdmSY-minerva%26ticket%3DST-110-opyj6B9-Mv9MWlZ3K2aLFtklGlU-minerva%26ticket%3DST-113-vLrVqDZlmZ0TPlGTxlC2FePQa94-minerva\",\r\n    \"sysCode\":\"\",\r\n    \"userName\":\"\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}{{dl}}newLogin",
+							"host": [
+								"{{url}}{{dl}}newLogin"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "退出登录",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    //验证状态码\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"pm.test(\"退出登录成功\", function () {\r",
+									"    var jsonData = pm.response.json();\r",
+									"    pm.expect(jsonData.code).to.eql('1');\r",
+									"    pm.expect(jsonData.message).to.eql('SUCCESS');\r",
+									"});\r",
+									"\r",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{url}}{{dl}}newLogout",
+							"host": [
+								"{{url}}{{dl}}newLogout"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "项目管理",
+			"item": [
+				{
+					"name": "项目档案",
+					"item": [
+						{
+							"name": "项目统计",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"pm.test(\"项目统计成功\", function () {\r",
+											"    var jsonData = pm.response.json();\r",
+											"    pm.expect(jsonData.code).to.eql('200');\r",
+											"    pm.expect(jsonData.message).to.eql('ok')\r",
+											"});\r",
+											"pm.test(\"验证数据字段完整\",function(){\r",
+											"    var data = pm.response.json().data;\r",
+											"    pm.expect(data).to.include.keys([\"takeOverProjectNum\", \"takeOverProjectArea\",\"residenceProjectNum\",\"residenceProjectArea\", \"commerceProjectNum\",\"commerceProjectArea\",\"willTakeOverProjectNum\",\"willTakeOverProjectArea\"]);\r",
+											"\r",
+											"});\r",
+											"pm.test(\"验证数据正确性\",function(){\r",
+											"    var data = pm.response.json().data;\r",
+											"    pm.expect(data.takeOverProjectNum).to.be.a('Number').and.at.least(0);\r",
+											"    pm.expect(data.residenceProjectNum).to.be.a('Number').and.at.least(0);\r",
+											"    pm.expect(data.commerceProjectNum).to.be.a('Number').and.at.least(0);\r",
+											"    pm.expect(data.takeOverProjectArea).to.be.a('Number').and.at.least(0);\r",
+											"    pm.expect(data.residenceProjectArea).to.be.a('Number').and.at.least(0);\r",
+											"    pm.expect(data.commerceProjectArea).to.be.a('Number').and.at.least(0);\r",
+											"})\r",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{url}}{{yw}}project/statistics?r={{$timestamp}}",
+									"host": [
+										"{{url}}{{yw}}project"
+									],
+									"path": [
+										"statistics"
+									],
+									"query": [
+										{
+											"key": "r",
+											"value": "{{$timestamp}}"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "获取树",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"树形接口响应正常\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"    var jsonData = pm.response.json();\r",
+											"    pm.expect(jsonData.code).to.eql('200');\r",
+											"    pm.expect(jsonData.message).to.eql(\"ok\");\r",
+											"});\r",
+											"\r",
+											"pm.test(\"验证树形数据结构完整\",function(){\r",
+											"    var data = pm.response.json().data;\r",
+											"    const check = node =>{\r",
+											"        pm.expect(node).to.include.keys(['id','parentId','code','name','level','namePath','typeCode','extend','children']);\r",
+											"        node.children.forEach(check);\r",
+											"        };\r",
+											"        pm.response.json().data.forEach(check);\r",
+											"    });\r",
+											" "
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{url}}{{yw}}common-server/org/getAreaTreeWithoutProject?r={{$timestamp}}",
+									"host": [
+										"{{url}}{{yw}}common-server"
+									],
+									"path": [
+										"org",
+										"getAreaTreeWithoutProject"
+									],
+									"query": [
+										{
+											"key": "r",
+											"value": "{{$timestamp}}"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "查询所有项目列表",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"状态码验证\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"    pm.expect(pm.response.json().code).to.eql('200');\r",
+											"    pm.expect(pm.response.json().message).to.eql('ok');\r",
+											"});\r",
+											"\r",
+											"pm.test(\"列表结构验证\",function(){\r",
+											"    var Data = pm.response.json().data;\r",
+											"    var list = Data.list;\r",
+											"    pm.expect(Data).to.be.an('object');\r",
+											"    pm.expect(Data.list).to.be.an('array');\r",
+											"    \r",
+											"    //有数据则验证字段，无数据跳过\r",
+											"    list.forEach(item =>{\r",
+											"        pm.expect(item).to.include.keys(['id','oneId','name']);\r",
+											"    });\r",
+											"});\r",
+											"\r",
+											"//保存所有项目id\r",
+											"var list =pm.response.json().data.list;\r",
+											"var idlist = list.map(item => item.id);\r",
+											"var namelist = list.map(item => item.name)\r",
+											"pm.environment.set('projectid_list',idlist);\r",
+											"pm.environment.set('projectid_name',namelist);"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "content-type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"projectIds\":[],\r\n    \"areaList\":[],\r\n    \"cityIds\":[],\r\n    \"takeOverStatus\":[],\r\n    \"takeOverDate\":[],\r\n    \"idCard\":\"\",\r\n    \"mainBusiness\":[],\r\n    \"completedTypes\":[],\r\n    \"pageSize\":10,\r\n    \"current\":1,\r\n    \"areaFirstIds\":[],\r\n    \"areaSecondIds\":[],\r\n    \"areaThirdIds\":[],\r\n    \"areaFourthIds\":[]\r\n    }",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}{{yw}}project/getProjectList",
+									"host": [
+										"{{url}}{{yw}}project"
+									],
+									"path": [
+										"getProjectList"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "单条件查询",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"状态码验证\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"    pm.expect(pm.response.json().code).to.eql('200');\r",
+											"    pm.expect(pm.response.json().message).to.eql('ok');\r",
+											"});\r",
+											"\r",
+											"pm.test(\"验证返回结果都是满足条件的项目\", function(){\r",
+											"    var list = pm.response.json().data.list;\r",
+											"    \r",
+											"    list.forEach(item => {\r",
+											"        pm.expect(item.id).to.eql('1145376489156699822'); \r",
+											"    });\r",
+											"});"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "content-type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"projectIds\":[\"1145376489156699822\"],\r\n    \"areaList\":[],\r\n    \"cityIds\":[],\r\n    \"takeOverStatus\":[],\r\n    \"takeOverDate\":[],\r\n    \"idCard\":\"\",\r\n    \"mainBusiness\":[],\r\n    \"completedTypes\":[],\r\n    \"pageSize\":10,\r\n    \"current\":1,\r\n    \"areaFirstIds\":[],\r\n    \"areaSecondIds\":[],\r\n    \"areaThirdIds\":[],\r\n    \"areaFourthIds\":[]\r\n    }",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}{{yw}}project/getProjectList",
+									"host": [
+										"{{url}}{{yw}}project"
+									],
+									"path": [
+										"getProjectList"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "多条件查询",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"状态码验证\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"    pm.expect(pm.response.json().code).to.eql('200');\r",
+											"    pm.expect(pm.response.json().message).to.eql('ok');\r",
+											"});\r",
+											"pm.test(\"验证返回结果都是满足条件的项目\", function(){\r",
+											"    var list = pm.response.json().data.list;\r",
+											"    \r",
+											"    list.forEach(item => {\r",
+											"        pm.expect(item.id).to.eql('1145376489156699822'); \r",
+											"        pm.expect(item.city).to.eql('南京市');\r",
+											"    });\r",
+											"});"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "content-type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"projectIds\":[\"1145376489156699822\"],\r\n    \"areaList\":[],\r\n    \"cityIds\":[\"南京市\"],\r\n    \"takeOverStatus\":[],\r\n    \"takeOverDate\":[],\r\n    \"idCard\":\"\",\r\n    \"mainBusiness\":[],\r\n    \"completedTypes\":[],\r\n    \"pageSize\":10,\r\n    \"current\":1,\r\n    \"areaFirstIds\":[],\r\n    \"areaSecondIds\":[],\r\n    \"areaThirdIds\":[],\r\n    \"areaFourthIds\":[]\r\n    }",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}{{yw}}project/getProjectList",
+									"host": [
+										"{{url}}{{yw}}project"
+									],
+									"path": [
+										"getProjectList"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "项目详情",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"详情接口验证\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"    pm.expect(pm.response.json().code).to.eql('200');\r",
+											"    pm.expect(pm.response.json().message).to.eql('ok');\r",
+											"    pm.expect(pm.response.json().data).to.be.true;\r",
+											"});\r",
+											"\r",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "content-type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"projectId\":\"1145376489156699822\",\r\n    \"projectName\":\"联发测试专用项目\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}{{yw}}project/switchProject\n",
+									"host": [
+										"{{url}}{{yw}}project"
+									],
+									"path": [
+										"switchProject\n"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "模板配置",
+					"item": [
+						{
+							"name": "初始化项目模板列表",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"状态码验证\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"    pm.expect(pm.response.json().code).to.eql('200');\r",
+											"    pm.expect(pm.response.json().message).to.eql('ok');\r",
+											"});\r",
+											"\r",
+											"pm.test(\"列表结构验证\",function(){\r",
+											"    var Data = pm.response.json().data;\r",
+											"    var list = Data.dictionaryItemAttributes;\r",
+											"    pm.expect(Data).to.be.an('object');\r",
+											"    pm.expect(list).to.be.an('array');\r",
+											"    \r",
+											"    //有数据则验证字段，无数据跳过\r",
+											"    list.forEach(item =>{\r",
+											"        pm.expect(item).to.include.keys(['id','dictionaryItemId','attributeValue']);\r",
+											"        pm.expect(item.id).to.not.be.null;\r",
+											"        pm.expect(item.dictionaryItemId).to.not.be.null;\r",
+											"        pm.expect(item.attributeValue).to.not.be.null;\r",
+											"    });\r",
+											"});"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "content-type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{url}}{{yw}}common-server/dictionary/getTreeByCode/PROJECT_MAIN_BUSINESS?r={{$timestamp}}",
+									"host": [
+										"{{url}}{{yw}}common-server"
+									],
+									"path": [
+										"dictionary",
+										"getTreeByCode",
+										"PROJECT_MAIN_BUSINESS"
+									],
+									"query": [
+										{
+											"key": "r",
+											"value": "{{$timestamp}}"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "重置\\查询所有模板",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"状态码验证\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"    pm.expect(pm.response.json().code).to.eql('200');\r",
+											"    pm.expect(pm.response.json().message).to.eql('ok');\r",
+											"});\r",
+											"\r",
+											"pm.test(\"列表结构验证\",function(){\r",
+											"    var Data = pm.response.json().data;\r",
+											"    var list = Data.list;\r",
+											"    pm.expect(Data).to.be.an('object');\r",
+											"    pm.expect(list).to.be.an('array');\r",
+											"    pm.expect(Data.page).to.be.an('object')\r",
+											"});\r",
+											"pm.test(\"模板项字段验证\",function(){\r",
+											"    //有数据则验证字段，无数据跳过\r",
+											"    var list = pm.response.json().data.list;\r",
+											"    list.forEach(item =>{\r",
+											"        pm.expect(item).to.include.keys(['name','applicableBusinessDictionaryList','createdByName','createdBy','createdTime']);\r",
+											"    });\r",
+											"});"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "content-type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\"name\":\"\",\"applicableBusiness\":[],\"pageSize\":10,\"current\":1}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}{{yw}}projectTemplate/getProjectTemplateList",
+									"host": [
+										"{{url}}{{yw}}projectTemplate"
+									],
+									"path": [
+										"getProjectTemplateList"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "适用业态查询",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"状态码验证\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"    pm.expect(pm.response.json().code).to.eql('200');\r",
+											"    pm.expect(pm.response.json().message).to.eql('ok');\r",
+											"});\r",
+											"\r",
+											"pm.test(\"业态筛选匹配验证\",function(){\r",
+											"    var list = pm.response.json().data.list;\r",
+											"    var requestBody = JSON.parse(pm.request.body.raw);\r",
+											"    if (requestBody.applicableBusiness && requestBody.applicableBusiness > 0){\r",
+											"        list.forEach(item => {\r",
+											"            var responseBusinessKeys = item.applicableBusinessDictionaryList.map(dictItem => dictItem.key);\r",
+											"        //验证每个查询的业态都在响应中\r",
+											"            requestBody.applicableBusiness.forEach(reqbus =>{pm.expect(responseBusinessKeys).to.include(reqbus);});\r",
+											"        });\r",
+											"    };\r",
+											"});\r",
+											"\r",
+											"pm.test(\"模板名称筛选匹配验证\",function(){\r",
+											"    var list = pm.response.json().data.list;\r",
+											"    var requestBody = JSON.parse(pm.request.body.raw);\r",
+											"    if (requestBody.name && requestBody.name !== \"\"){\r",
+											"        list.forEach(item => {\r",
+											"            pm.expect(item.name).to.include(requestBody.name);\r",
+											"        });\r",
+											"    };\r",
+											"});"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "content-type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\"name\":\"\",\"applicableBusiness\":[\"1\"],\"pageSize\":10,\"current\":1}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}{{yw}}projectTemplate/getProjectTemplateList",
+									"host": [
+										"{{url}}{{yw}}projectTemplate"
+									],
+									"path": [
+										"getProjectTemplateList"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "模板名称查询",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"状态码验证\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"    pm.expect(pm.response.json().code).to.eql('200');\r",
+											"    pm.expect(pm.response.json().message).to.eql('ok');\r",
+											"});\r",
+											"\r",
+											"pm.test(\"业态筛选匹配验证\",function(){\r",
+											"    var list = pm.response.json().data.list;\r",
+											"    var requestBody = JSON.parse(pm.request.body.raw);\r",
+											"    if (requestBody.applicableBusiness && requestBody.applicableBusiness > 0){\r",
+											"        list.forEach(item => {\r",
+											"            var responseBusinessKeys = item.applicableBusinessDictionaryList.map(dictItem => dictItem.key);\r",
+											"        //验证每个查询的业态都在响应中\r",
+											"            requestBody.applicableBusiness.forEach(reqbus =>{pm.expect(responseBusinessKeys).to.include(reqbus);});\r",
+											"        });\r",
+											"    };\r",
+											"});\r",
+											"\r",
+											"pm.test(\"模板名称筛选匹配验证\",function(){\r",
+											"    var list = pm.response.json().data.list;\r",
+											"    var requestBody = JSON.parse(pm.request.body.raw);\r",
+											"    if (requestBody.name && requestBody.name !== \"\"){\r",
+											"        list.forEach(item => {\r",
+											"            pm.expect(item.name).to.include(requestBody.name);\r",
+											"        });\r",
+											"    };\r",
+											"});"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "content-type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\"name\":\"专属\",\"applicableBusiness\":[],\"pageSize\":10,\"current\":1}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}{{yw}}projectTemplate/getProjectTemplateList",
+									"host": [
+										"{{url}}{{yw}}projectTemplate"
+									],
+									"path": [
+										"getProjectTemplateList"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "多条件查询",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"状态码验证\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"    pm.expect(pm.response.json().code).to.eql('200');\r",
+											"    pm.expect(pm.response.json().message).to.eql('ok');\r",
+											"});\r",
+											"\r",
+											"pm.test(\"业态筛选匹配验证\",function(){\r",
+											"    var list = pm.response.json().data.list;\r",
+											"    var requestBody = JSON.parse(pm.request.body.raw);\r",
+											"    if (requestBody.applicableBusiness && requestBody.applicableBusiness > 0){\r",
+											"        list.forEach(item => {\r",
+											"            var responseBusinessKeys = item.applicableBusinessDictionaryList.map(dictItem => dictItem.key);\r",
+											"        //验证每个查询的业态都在响应中\r",
+											"            requestBody.applicableBusiness.forEach(reqbus =>{pm.expect(responseBusinessKeys).to.include(reqbus);});\r",
+											"        });\r",
+											"    };\r",
+											"});\r",
+											"\r",
+											"pm.test(\"模板名称筛选匹配验证\",function(){\r",
+											"    var list = pm.response.json().data.list;\r",
+											"    var requestBody = JSON.parse(pm.request.body.raw);\r",
+											"    if (requestBody.name && requestBody.name !== \"\"){\r",
+											"        list.forEach(item => {\r",
+											"            pm.expect(item.name).to.include(requestBody.name);\r",
+											"        });\r",
+											"    };\r",
+											"});"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "content-type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\"name\":\"专属\",\"applicableBusiness\":[\"1\"],\"pageSize\":10,\"current\":1}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}{{yw}}projectTemplate/getProjectTemplateList",
+									"host": [
+										"{{url}}{{yw}}projectTemplate"
+									],
+									"path": [
+										"getProjectTemplateList"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "新增",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"状态码验证\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"    pm.expect(pm.response.json().code).to.eql('200');\r",
+											"    pm.expect(pm.response.json().message).to.eql('ok');\r",
+											"});\r",
+											"\r",
+											"var addData = pm.response.json().data;\r",
+											"pm.environment.set(\"addData\",addData);"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "content-type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\"name\":\"测试aaaa\",\"applicableBusiness\":[\"3\"],\"template\":\"[{\\\"itemName\\\":\\\"基础信息\\\",\\\"itemCode\\\":\\\"PROJECT_TEMPLATE_BASE\\\",\\\"children\\\":[{\\\"itemName\\\":\\\"项目名称\\\",\\\"itemCode\\\":\\\"name\\\",\\\"value\\\":\\\"1\\\",\\\"isRequired\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"项目ID\\\",\\\"itemCode\\\":\\\"idCard\\\",\\\"value\\\":\\\"1\\\",\\\"isRequired\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"项目主业态\\\",\\\"itemCode\\\":\\\"mainBusiness\\\",\\\"value\\\":\\\"1\\\",\\\"isRequired\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"细分业态\\\",\\\"itemCode\\\":\\\"detailBusiness\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"业权类型\\\",\\\"itemCode\\\":\\\"titleType\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"指用于描述项目的产权形式，项目是单一产权，还是分散的产权，便于商写业务了解项目的产权信息，进行针对性服务，收费率考核等。<br/>单一业权：该项目为单一产权人所有；<br/>多产权：有两个及以上产权人的项目，多见于散售型写字楼。\\\"},{\\\"itemName\\\":\\\"项目等级\\\",\\\"itemCode\\\":\\\"level\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"所属区域\\\",\\\"itemCode\\\":\\\"area\\\",\\\"value\\\":\\\"1\\\",\\\"isRequired\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"项目属性\\\",\\\"itemCode\\\":\\\"attribute\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"按项目接管的形态，分为真实和虚拟。若其有围合空间、实体楼栋或客户，则为真实项目；若其仅为挂合同账单或委托咨询类业务，则为虚拟项目。\\\"},{\\\"itemName\\\":\\\"项目雅称\\\",\\\"itemCode\\\":\\\"alias\\\",\\\"value\\\":\\\"1\\\"}],\\\"freeChildren\\\":[]},{\\\"itemName\\\":\\\"运营信息\\\",\\\"itemCode\\\":\\\"PROJECT_TEMPLATE_OPERATE\\\",\\\"children\\\":[{\\\"itemName\\\":\\\"接管类型\\\",\\\"itemCode\\\":\\\"takeOverType\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"指项目的获取来源。<br/>自管：指的是项目由龙湖开发、持有或运营，后期物业由龙湖智慧服务接管运营的项目；<br/>外拓：指的是项目非龙湖地产开发、持有或运营，后期物业由龙湖物业服务接管运营的项目，即龙湖物业服务通过对外市场拓展获得接管的项目。\\\"},{\\\"itemName\\\":\\\"接管状态\\\",\\\"itemCode\\\":\\\"takeOverStatus\\\",\\\"value\\\":\\\"1\\\",\\\"isRequired\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"是否可接管\\\",\\\"itemCode\\\":\\\"canTake\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"指签订执行合同创建运营项目后，判断此项目是否可实际接管，用于记录统计哪些项目在签订合同后发生了流失。<br/>因终止与甲方合作关系，物业项目团队并未实际进场接管，后期也无法接管，即为否。\\\",\\\"isRequired\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"物业首次接管时间\\\",\\\"itemCode\\\":\\\"firstTakeDate\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"指首次实际接管该项目提供物业服务的时间点\\\",\\\"isRequired\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"合同签约日期\\\",\\\"itemCode\\\":\\\"signDate\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"指物业服务合同或前期物业服务合同签订日期\\\"},{\\\"itemName\\\":\\\"项目服务开始日期\\\",\\\"itemCode\\\":\\\"projectStartDate\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"当前执行的《物业服务合同》或《前期物业服务协议》的日期，以合同信息为准。\\\"},{\\\"itemName\\\":\\\"项目服务结束日期\\\",\\\"itemCode\\\":\\\"projectEndDate\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"当前执行的《物业服务合同》或《前期物业服务协议》的日期，以合同信息为准。\\\"},{\\\"itemName\\\":\\\"在管建筑面积\\\",\\\"itemCode\\\":\\\"feeArea\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"指项目实际管理的建筑面积\\\"},{\\\"itemName\\\":\\\"待接管建筑面积\\\",\\\"itemCode\\\":\\\"willTakeOverArea\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"已签订物业服务合同或前期物业服务合同，暂未接管，但确定后期会接管的项目管理面积。\\\"},{\\\"itemName\\\":\\\"在管计费面积\\\",\\\"itemCode\\\":\\\"feeCalculateArea\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"指项目实际管理的收费面积\\\"},{\\\"itemName\\\":\\\"最高建筑高度\\\",\\\"itemCode\\\":\\\"maxHeight\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"是否成立业委会\\\",\\\"itemCode\\\":\\\"hasOwnersCommittee\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"指该项目是否成立物管会/业委会，信息应根据项目实际情况及时更新维护。<br/>枚举值：是-已成立/否-未成立/否-成立中\\\"},{\\\"itemName\\\":\\\"业委会成立时间\\\",\\\"itemCode\\\":\\\"ownersCommitteeDate\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"指该项目物管会/业委会成立时间，信息应根据项目实际情况及时更新维护。\\\"},{\\\"itemName\\\":\\\"是否封园\\\",\\\"itemCode\\\":\\\"isParkClose\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"指该项目是否还有后续批次需要销售接管。\\\"},{\\\"itemName\\\":\\\"在管户数\\\",\\\"itemCode\\\":\\\"manageHouseholds\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"该项目已接管计费空间数量\\\"},{\\\"itemName\\\":\\\"计划撤场时间\\\",\\\"itemCode\\\":\\\"planLeaveDate\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"实际撤场时间\\\",\\\"itemCode\\\":\\\"realLeaveDate\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"服务专业\\\",\\\"itemCode\\\":\\\"professional\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"资产类型\\\",\\\"itemCode\\\":\\\"assetType\\\",\\\"value\\\":\\\"1\\\"}],\\\"freeChildren\\\":[]},{\\\"itemName\\\":\\\"经营信息\\\",\\\"itemCode\\\":\\\"PROJECT_TEMPLATE_MANAGE\\\",\\\"children\\\":[{\\\"itemName\\\":\\\"物业服务计费方式\\\",\\\"itemCode\\\":\\\"chargeType\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"指物业服务过程中为甲方提供物业服务的计费方式，分为酬金制/包干制：<br/>酬金制：在预收的物业服务资金中按约定比例或者约定数额提取酬金支付给物业管理企业，其余全部用于物业服务合同约定的支出，结余或者不足均由业主享有或者承担的物业服务计费方式<br/>包干制：由业主向物业管理企业支付固定物业服务费用，盈余或者亏损均由物业管理企业享有或者承担的物业服务计费方式。\\\"},{\\\"itemName\\\":\\\"公共收益分摊比例\\\",\\\"itemCode\\\":\\\"divideRatio\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"酬金方式\\\",\\\"itemCode\\\":\\\"prepareType\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"物业服务计费方式=酬金方案时选择1、按人力成本；2、按全年实际成本费用支出；3、按物管费不含税收入总额*比例；4、按固定金额。\\\"},{\\\"itemName\\\":\\\"包干方式\\\",\\\"itemCode\\\":\\\"workWay\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"物业服务计费方式=包干方式时选择1、收费面积*单价；2、人数*人头单价；3、固定月费；4、成本加成\\\"},{\\\"itemName\\\":\\\"是否承担公区能耗\\\",\\\"itemCode\\\":\\\"isCoverPublicAreaEnergy\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"是否存在转售能耗\\\",\\\"itemCode\\\":\\\"hasResaleEnergy\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"是否配置预交费电表\\\",\\\"itemCode\\\":\\\"hasPrepaidMeter\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"停车场是否我方经营\\\",\\\"itemCode\\\":\\\"isParkingSelfOperated\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"车牌是否可重复\\\",\\\"itemCode\\\":\\\"plateIsRepetition\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"是否空置房结算\\\",\\\"itemCode\\\":\\\"isEmptyHouseSettle\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"调价标签\\\",\\\"itemCode\\\":\\\"adjustPriceLabel\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"【该调】当前项目应该提价（亏损/接管时间及物业费执行时间较长/物业费低于周边竞品价格），具体是否启动提价还要看满不满足“能调”和“去调”的条件；<br/>【能调】当前项目应该提价且收费率满意度均高于90%；<br/>【去调】当前项目实际启动提价；<br/>【暂不调价】当前项目暂时不启动提价\\\"},{\\\"itemName\\\":\\\"物业费执行开始日期\\\",\\\"itemCode\\\":\\\"propertyFeeExecutionStartDate\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"物业费水平\\\",\\\"itemCode\\\":\\\"propertyFeeLevel\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"当前项目与周边同等服务标准竞品相比，各业态的物业费单价水平高低：<br/>①若物业费水平高，则表示当前项目在该业态物业费高于同等服务标准竞品；<br/>②若物业费水平持平，则表示当前项目在该业态物业费持平于同等服务标准竞品；<br/>③若物业费水平低，则表示当前项目在该业态物业费低于等服务标准竞品；\\\"},{\\\"itemName\\\":\\\"容积率\\\",\\\"itemCode\\\":\\\"plotRatio\\\",\\\"value\\\":\\\"1\\\"}],\\\"freeChildren\\\":[]},{\\\"itemName\\\":\\\"地址信息\\\",\\\"itemCode\\\":\\\"PROJECT_TEMPLATE_ADDRESS\\\",\\\"children\\\":[{\\\"itemName\\\":\\\"所在省\\\",\\\"itemCode\\\":\\\"province\\\",\\\"value\\\":\\\"1\\\",\\\"isRequired\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"所在市\\\",\\\"itemCode\\\":\\\"city\\\",\\\"value\\\":\\\"1\\\",\\\"isRequired\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"详细地址\\\",\\\"itemCode\\\":\\\"detailAddr\\\",\\\"value\\\":\\\"1\\\",\\\"isRequired\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"经度\\\",\\\"itemCode\\\":\\\"longitude\\\",\\\"value\\\":\\\"1\\\",\\\"isRequired\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"纬度\\\",\\\"itemCode\\\":\\\"latitude\\\",\\\"value\\\":\\\"1\\\",\\\"isRequired\\\":\\\"1\\\"}],\\\"freeChildren\\\":[]},{\\\"itemName\\\":\\\"备注\\\",\\\"itemCode\\\":\\\"PROJECT_TEMPLATE_REMARK\\\",\\\"children\\\":[{\\\"itemName\\\":\\\"备注\\\",\\\"itemCode\\\":\\\"remark\\\",\\\"value\\\":\\\"1\\\"}],\\\"freeChildren\\\":[]},{\\\"itemName\\\":\\\"项目标签\\\",\\\"itemCode\\\":\\\"PROJECT_TAG\\\",\\\"children\\\":[{\\\"itemName\\\":\\\"地产\\\",\\\"itemCode\\\":\\\"REAL-ESTATE\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"住宅\\\",\\\"itemCode\\\":\\\"RESISDENCE\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"园区\\\",\\\"itemCode\\\":\\\"PARK\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"公寓\\\",\\\"itemCode\\\":\\\"LOFT\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"测试\\\",\\\"itemCode\\\":\\\"ceshi\\\",\\\"value\\\":\\\"1\\\"}],\\\"freeChildren\\\":[]}]\"}"
+								},
+								"url": {
+									"raw": "{{url}}{{yw}}projectTemplate/add",
+									"host": [
+										"{{url}}{{yw}}projectTemplate"
+									],
+									"path": [
+										"add"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "编辑/更新",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"状态码验证\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"    pm.expect(pm.response.json().code).to.eql('200');\r",
+											"    pm.expect(pm.response.json().message).to.eql('ok');\r",
+											"});\r",
+											"\r",
+											"pm.test(\"前后id验证\", function(){\r",
+											"    var afterdata = pm.environment.get(\"addData\");\r",
+											"    var data = pm.response.json().data;\r",
+											"    pm.expect(afterdata).to.be.eql(data);\r",
+											"})"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "content-type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\"id\":\"1173671651066574520\",\"name\":\"测试aaaa\",\"applicableBusiness\":[\"3\"],\"template\":\"[{\\\"children\\\":[{\\\"value\\\":\\\"1\\\",\\\"itemCode\\\":\\\"name\\\",\\\"itemName\\\":\\\"项目名称\\\",\\\"isRequired\\\":\\\"1\\\"},{\\\"value\\\":\\\"1\\\",\\\"itemCode\\\":\\\"idCard\\\",\\\"itemName\\\":\\\"项目ID\\\",\\\"isRequired\\\":\\\"1\\\"},{\\\"value\\\":\\\"1\\\",\\\"itemCode\\\":\\\"mainBusiness\\\",\\\"itemName\\\":\\\"项目主业态\\\",\\\"isRequired\\\":\\\"1\\\"},{\\\"value\\\":\\\"1\\\",\\\"itemCode\\\":\\\"detailBusiness\\\",\\\"itemName\\\":\\\"细分业态\\\"},{\\\"tip\\\":\\\"指用于描述项目的产权形式，项目是单一产权，还是分散的产权，便于商写业务了解项目的产权信息，进行针对性服务，收费率考核等。<br/>单一业权：该项目为单一产权人所有；<br/>多产权：有两个及以上产权人的项目，多见于散售型写字楼。\\\",\\\"value\\\":\\\"1\\\",\\\"itemCode\\\":\\\"titleType\\\",\\\"itemName\\\":\\\"业权类型\\\"},{\\\"value\\\":\\\"1\\\",\\\"itemCode\\\":\\\"level\\\",\\\"itemName\\\":\\\"项目等级\\\"},{\\\"value\\\":\\\"1\\\",\\\"itemCode\\\":\\\"area\\\",\\\"itemName\\\":\\\"所属区域\\\",\\\"isRequired\\\":\\\"1\\\"},{\\\"tip\\\":\\\"按项目接管的形态，分为真实和虚拟。若其有围合空间、实体楼栋或客户，则为真实项目；若其仅为挂合同账单或委托咨询类业务，则为虚拟项目。\\\",\\\"value\\\":\\\"1\\\",\\\"itemCode\\\":\\\"attribute\\\",\\\"itemName\\\":\\\"项目属性\\\"},{\\\"value\\\":\\\"1\\\",\\\"itemCode\\\":\\\"alias\\\",\\\"itemName\\\":\\\"项目雅称\\\"}],\\\"itemCode\\\":\\\"PROJECT_TEMPLATE_BASE\\\",\\\"itemName\\\":\\\"基础信息\\\",\\\"freeChildren\\\":[]},{\\\"children\\\":[{\\\"tip\\\":\\\"指项目的获取来源。<br/>自管：指的是项目由龙湖开发、持有或运营，后期物业由龙湖智慧服务接管运营的项目；<br/>外拓：指的是项目非龙湖地产开发、持有或运营，后期物业由龙湖物业服务接管运营的项目，即龙湖物业服务通过对外市场拓展获得接管的项目。\\\",\\\"value\\\":\\\"1\\\",\\\"itemCode\\\":\\\"takeOverType\\\",\\\"itemName\\\":\\\"接管类型\\\"},{\\\"value\\\":\\\"1\\\",\\\"itemCode\\\":\\\"takeOverStatus\\\",\\\"itemName\\\":\\\"接管状态\\\",\\\"isRequired\\\":\\\"1\\\"},{\\\"tip\\\":\\\"指签订执行合同创建运营项目后，判断此项目是否可实际接管，用于记录统计哪些项目在签订合同后发生了流失。<br/>因终止与甲方合作关系，物业项目团队并未实际进场接管，后期也无法接管，即为否。\\\",\\\"value\\\":\\\"1\\\",\\\"itemCode\\\":\\\"canTake\\\",\\\"itemName\\\":\\\"是否可接管\\\",\\\"isRequired\\\":\\\"1\\\"},{\\\"tip\\\":\\\"指首次实际接管该项目提供物业服务的时间点\\\",\\\"value\\\":\\\"1\\\",\\\"itemCode\\\":\\\"firstTakeDate\\\",\\\"itemName\\\":\\\"物业首次接管时间\\\",\\\"isRequired\\\":\\\"1\\\"},{\\\"tip\\\":\\\"指物业服务合同或前期物业服务合同签订日期\\\",\\\"value\\\":\\\"1\\\",\\\"itemCode\\\":\\\"signDate\\\",\\\"itemName\\\":\\\"合同签约日期\\\"},{\\\"tip\\\":\\\"当前执行的《物业服务合同》或《前期物业服务协议》的日期，以合同信息为准。\\\",\\\"value\\\":\\\"1\\\",\\\"itemCode\\\":\\\"projectStartDate\\\",\\\"itemName\\\":\\\"项目服务开始日期\\\"},{\\\"tip\\\":\\\"当前执行的《物业服务合同》或《前期物业服务协议》的日期，以合同信息为准。\\\",\\\"value\\\":\\\"1\\\",\\\"itemCode\\\":\\\"projectEndDate\\\",\\\"itemName\\\":\\\"项目服务结束日期\\\"},{\\\"tip\\\":\\\"指项目实际管理的建筑面积\\\",\\\"value\\\":\\\"1\\\",\\\"itemCode\\\":\\\"feeArea\\\",\\\"itemName\\\":\\\"在管建筑面积\\\"},{\\\"tip\\\":\\\"已签订物业服务合同或前期物业服务合同，暂未接管，但确定后期会接管的项目管理面积。\\\",\\\"value\\\":\\\"1\\\",\\\"itemCode\\\":\\\"willTakeOverArea\\\",\\\"itemName\\\":\\\"待接管建筑面积\\\"},{\\\"tip\\\":\\\"指项目实际管理的收费面积\\\",\\\"value\\\":\\\"1\\\",\\\"itemCode\\\":\\\"feeCalculateArea\\\",\\\"itemName\\\":\\\"在管计费面积\\\"},{\\\"value\\\":\\\"1\\\",\\\"itemCode\\\":\\\"maxHeight\\\",\\\"itemName\\\":\\\"最高建筑高度\\\"},{\\\"tip\\\":\\\"指该项目是否成立物管会/业委会，信息应根据项目实际情况及时更新维护。<br/>枚举值：是-已成立/否-未成立/否-成立中\\\",\\\"value\\\":\\\"1\\\",\\\"itemCode\\\":\\\"hasOwnersCommittee\\\",\\\"itemName\\\":\\\"是否成立业委会\\\"},{\\\"tip\\\":\\\"指该项目物管会/业委会成立时间，信息应根据项目实际情况及时更新维护。\\\",\\\"value\\\":\\\"1\\\",\\\"itemCode\\\":\\\"ownersCommitteeDate\\\",\\\"itemName\\\":\\\"业委会成立时间\\\"},{\\\"tip\\\":\\\"指该项目是否还有后续批次需要销售接管。\\\",\\\"value\\\":\\\"1\\\",\\\"itemCode\\\":\\\"isParkClose\\\",\\\"itemName\\\":\\\"是否封园\\\"},{\\\"tip\\\":\\\"该项目已接管计费空间数量\\\",\\\"value\\\":\\\"1\\\",\\\"itemCode\\\":\\\"manageHouseholds\\\",\\\"itemName\\\":\\\"在管户数\\\"},{\\\"value\\\":\\\"1\\\",\\\"itemCode\\\":\\\"planLeaveDate\\\",\\\"itemName\\\":\\\"计划撤场时间\\\"},{\\\"value\\\":\\\"1\\\",\\\"itemCode\\\":\\\"realLeaveDate\\\",\\\"itemName\\\":\\\"实际撤场时间\\\"},{\\\"value\\\":\\\"1\\\",\\\"itemCode\\\":\\\"professional\\\",\\\"itemName\\\":\\\"服务专业\\\"},{\\\"value\\\":\\\"1\\\",\\\"itemCode\\\":\\\"assetType\\\",\\\"itemName\\\":\\\"资产类型\\\"}],\\\"itemCode\\\":\\\"PROJECT_TEMPLATE_OPERATE\\\",\\\"itemName\\\":\\\"运营信息\\\",\\\"freeChildren\\\":[]},{\\\"children\\\":[{\\\"tip\\\":\\\"指物业服务过程中为甲方提供物业服务的计费方式，分为酬金制/包干制：<br/>酬金制：在预收的物业服务资金中按约定比例或者约定数额提取酬金支付给物业管理企业，其余全部用于物业服务合同约定的支出，结余或者不足均由业主享有或者承担的物业服务计费方式<br/>包干制：由业主向物业管理企业支付固定物业服务费用，盈余或者亏损均由物业管理企业享有或者承担的物业服务计费方式。\\\",\\\"value\\\":\\\"1\\\",\\\"itemCode\\\":\\\"chargeType\\\",\\\"itemName\\\":\\\"物业服务计费方式\\\"},{\\\"value\\\":\\\"1\\\",\\\"itemCode\\\":\\\"divideRatio\\\",\\\"itemName\\\":\\\"公共收益分摊比例\\\"},{\\\"tip\\\":\\\"物业服务计费方式=酬金方案时选择1、按人力成本；2、按全年实际成本费用支出；3、按物管费不含税收入总额*比例；4、按固定金额。\\\",\\\"value\\\":\\\"1\\\",\\\"itemCode\\\":\\\"prepareType\\\",\\\"itemName\\\":\\\"酬金方式\\\"},{\\\"tip\\\":\\\"物业服务计费方式=包干方式时选择1、收费面积*单价；2、人数*人头单价；3、固定月费；4、成本加成\\\",\\\"value\\\":\\\"1\\\",\\\"itemCode\\\":\\\"workWay\\\",\\\"itemName\\\":\\\"包干方式\\\"},{\\\"value\\\":\\\"1\\\",\\\"itemCode\\\":\\\"isCoverPublicAreaEnergy\\\",\\\"itemName\\\":\\\"是否承担公区能耗\\\"},{\\\"value\\\":\\\"1\\\",\\\"itemCode\\\":\\\"hasResaleEnergy\\\",\\\"itemName\\\":\\\"是否存在转售能耗\\\"},{\\\"value\\\":\\\"1\\\",\\\"itemCode\\\":\\\"hasPrepaidMeter\\\",\\\"itemName\\\":\\\"是否配置预交费电表\\\"},{\\\"value\\\":\\\"1\\\",\\\"itemCode\\\":\\\"isParkingSelfOperated\\\",\\\"itemName\\\":\\\"停车场是否我方经营\\\"},{\\\"value\\\":\\\"1\\\",\\\"itemCode\\\":\\\"plateIsRepetition\\\",\\\"itemName\\\":\\\"车牌是否可重复\\\"},{\\\"value\\\":\\\"1\\\",\\\"itemCode\\\":\\\"isEmptyHouseSettle\\\",\\\"itemName\\\":\\\"是否空置房结算\\\"},{\\\"tip\\\":\\\"【该调】当前项目应该提价（亏损/接管时间及物业费执行时间较长/物业费低于周边竞品价格），具体是否启动提价还要看满不满足“能调”和“去调”的条件；<br/>【能调】当前项目应该提价且收费率满意度均高于90%；<br/>【去调】当前项目实际启动提价；<br/>【暂不调价】当前项目暂时不启动提价\\\",\\\"value\\\":\\\"1\\\",\\\"itemCode\\\":\\\"adjustPriceLabel\\\",\\\"itemName\\\":\\\"调价标签\\\"},{\\\"value\\\":\\\"1\\\",\\\"itemCode\\\":\\\"propertyFeeExecutionStartDate\\\",\\\"itemName\\\":\\\"物业费执行开始日期\\\"},{\\\"tip\\\":\\\"当前项目与周边同等服务标准竞品相比，各业态的物业费单价水平高低：<br/>①若物业费水平高，则表示当前项目在该业态物业费高于同等服务标准竞品；<br/>②若物业费水平持平，则表示当前项目在该业态物业费持平于同等服务标准竞品；<br/>③若物业费水平低，则表示当前项目在该业态物业费低于等服务标准竞品；\\\",\\\"value\\\":\\\"1\\\",\\\"itemCode\\\":\\\"propertyFeeLevel\\\",\\\"itemName\\\":\\\"物业费水平\\\"},{\\\"value\\\":\\\"1\\\",\\\"itemCode\\\":\\\"plotRatio\\\",\\\"itemName\\\":\\\"容积率\\\"}],\\\"itemCode\\\":\\\"PROJECT_TEMPLATE_MANAGE\\\",\\\"itemName\\\":\\\"经营信息\\\",\\\"freeChildren\\\":[]},{\\\"children\\\":[{\\\"value\\\":\\\"1\\\",\\\"itemCode\\\":\\\"province\\\",\\\"itemName\\\":\\\"所在省\\\",\\\"isRequired\\\":\\\"1\\\"},{\\\"value\\\":\\\"1\\\",\\\"itemCode\\\":\\\"city\\\",\\\"itemName\\\":\\\"所在市\\\",\\\"isRequired\\\":\\\"1\\\"},{\\\"value\\\":\\\"1\\\",\\\"itemCode\\\":\\\"detailAddr\\\",\\\"itemName\\\":\\\"详细地址\\\",\\\"isRequired\\\":\\\"1\\\"},{\\\"value\\\":\\\"1\\\",\\\"itemCode\\\":\\\"longitude\\\",\\\"itemName\\\":\\\"经度\\\",\\\"isRequired\\\":\\\"1\\\"},{\\\"value\\\":\\\"1\\\",\\\"itemCode\\\":\\\"latitude\\\",\\\"itemName\\\":\\\"纬度\\\",\\\"isRequired\\\":\\\"1\\\"}],\\\"itemCode\\\":\\\"PROJECT_TEMPLATE_ADDRESS\\\",\\\"itemName\\\":\\\"地址信息\\\",\\\"freeChildren\\\":[]},{\\\"children\\\":[{\\\"value\\\":\\\"1\\\",\\\"itemCode\\\":\\\"remark\\\",\\\"itemName\\\":\\\"备注\\\"}],\\\"itemCode\\\":\\\"PROJECT_TEMPLATE_REMARK\\\",\\\"itemName\\\":\\\"备注\\\",\\\"freeChildren\\\":[]},{\\\"children\\\":[{\\\"value\\\":\\\"1\\\",\\\"itemCode\\\":\\\"REAL-ESTATE\\\",\\\"itemName\\\":\\\"地产\\\"},{\\\"value\\\":\\\"1\\\",\\\"itemCode\\\":\\\"RESISDENCE\\\",\\\"itemName\\\":\\\"住宅\\\"},{\\\"value\\\":\\\"1\\\",\\\"itemCode\\\":\\\"PARK\\\",\\\"itemName\\\":\\\"园区\\\"},{\\\"value\\\":\\\"1\\\",\\\"itemCode\\\":\\\"LOFT\\\",\\\"itemName\\\":\\\"公寓\\\"},{\\\"value\\\":\\\"1\\\",\\\"itemCode\\\":\\\"ceshi\\\",\\\"itemName\\\":\\\"测试\\\"}],\\\"itemCode\\\":\\\"PROJECT_TAG\\\",\\\"itemName\\\":\\\"项目标签\\\",\\\"freeChildren\\\":[]}]\"}"
+								},
+								"url": {
+									"raw": "{{url}}{{yw}}projectTemplate/update",
+									"host": [
+										"{{url}}{{yw}}projectTemplate"
+									],
+									"path": [
+										"update"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "新增-业态",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"状态码验证\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"    pm.expect(pm.response.json().code).to.eql('200');\r",
+											"    pm.expect(pm.response.json().message).to.eql('ok');\r",
+											"});\r",
+											"\r",
+											"var addData = pm.response.json().data;\r",
+											"pm.environment.set(\"addData\",addData);"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "content-type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\"name\":\"测试\",\"applicableBusiness\":[\"2\"],\"template\":\"[{\\\"itemName\\\":\\\"基础信息\\\",\\\"itemCode\\\":\\\"PROJECT_TEMPLATE_BASE\\\",\\\"children\\\":[{\\\"itemName\\\":\\\"项目名称\\\",\\\"itemCode\\\":\\\"name\\\",\\\"value\\\":\\\"1\\\",\\\"isRequired\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"项目ID\\\",\\\"itemCode\\\":\\\"idCard\\\",\\\"value\\\":\\\"1\\\",\\\"isRequired\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"项目主业态\\\",\\\"itemCode\\\":\\\"mainBusiness\\\",\\\"value\\\":\\\"1\\\",\\\"isRequired\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"细分业态\\\",\\\"itemCode\\\":\\\"detailBusiness\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"业权类型\\\",\\\"itemCode\\\":\\\"titleType\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"指用于描述项目的产权形式，项目是单一产权，还是分散的产权，便于商写业务了解项目的产权信息，进行针对性服务，收费率考核等。<br/>单一业权：该项目为单一产权人所有；<br/>多产权：有两个及以上产权人的项目，多见于散售型写字楼。\\\"},{\\\"itemName\\\":\\\"项目等级\\\",\\\"itemCode\\\":\\\"level\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"所属区域\\\",\\\"itemCode\\\":\\\"area\\\",\\\"value\\\":\\\"1\\\",\\\"isRequired\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"项目属性\\\",\\\"itemCode\\\":\\\"attribute\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"按项目接管的形态，分为真实和虚拟。若其有围合空间、实体楼栋或客户，则为真实项目；若其仅为挂合同账单或委托咨询类业务，则为虚拟项目。\\\"},{\\\"itemName\\\":\\\"项目雅称\\\",\\\"itemCode\\\":\\\"alias\\\",\\\"value\\\":\\\"1\\\"}],\\\"freeChildren\\\":[]},{\\\"itemName\\\":\\\"运营信息\\\",\\\"itemCode\\\":\\\"PROJECT_TEMPLATE_OPERATE\\\",\\\"children\\\":[{\\\"itemName\\\":\\\"接管类型\\\",\\\"itemCode\\\":\\\"takeOverType\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"指项目的获取来源。<br/>自管：指的是项目由龙湖开发、持有或运营，后期物业由龙湖智慧服务接管运营的项目；<br/>外拓：指的是项目非龙湖地产开发、持有或运营，后期物业由龙湖物业服务接管运营的项目，即龙湖物业服务通过对外市场拓展获得接管的项目。\\\"},{\\\"itemName\\\":\\\"接管状态\\\",\\\"itemCode\\\":\\\"takeOverStatus\\\",\\\"value\\\":\\\"1\\\",\\\"isRequired\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"是否可接管\\\",\\\"itemCode\\\":\\\"canTake\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"指签订执行合同创建运营项目后，判断此项目是否可实际接管，用于记录统计哪些项目在签订合同后发生了流失。<br/>因终止与甲方合作关系，物业项目团队并未实际进场接管，后期也无法接管，即为否。\\\",\\\"isRequired\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"物业首次接管时间\\\",\\\"itemCode\\\":\\\"firstTakeDate\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"指首次实际接管该项目提供物业服务的时间点\\\",\\\"isRequired\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"合同签约日期\\\",\\\"itemCode\\\":\\\"signDate\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"指物业服务合同或前期物业服务合同签订日期\\\"},{\\\"itemName\\\":\\\"项目服务开始日期\\\",\\\"itemCode\\\":\\\"projectStartDate\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"当前执行的《物业服务合同》或《前期物业服务协议》的日期，以合同信息为准。\\\"},{\\\"itemName\\\":\\\"项目服务结束日期\\\",\\\"itemCode\\\":\\\"projectEndDate\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"当前执行的《物业服务合同》或《前期物业服务协议》的日期，以合同信息为准。\\\"},{\\\"itemName\\\":\\\"在管建筑面积\\\",\\\"itemCode\\\":\\\"feeArea\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"指项目实际管理的建筑面积\\\"},{\\\"itemName\\\":\\\"待接管建筑面积\\\",\\\"itemCode\\\":\\\"willTakeOverArea\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"已签订物业服务合同或前期物业服务合同，暂未接管，但确定后期会接管的项目管理面积。\\\"},{\\\"itemName\\\":\\\"在管计费面积\\\",\\\"itemCode\\\":\\\"feeCalculateArea\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"指项目实际管理的收费面积\\\"},{\\\"itemName\\\":\\\"最高建筑高度\\\",\\\"itemCode\\\":\\\"maxHeight\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"是否成立业委会\\\",\\\"itemCode\\\":\\\"hasOwnersCommittee\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"指该项目是否成立物管会/业委会，信息应根据项目实际情况及时更新维护。<br/>枚举值：是-已成立/否-未成立/否-成立中\\\"},{\\\"itemName\\\":\\\"业委会成立时间\\\",\\\"itemCode\\\":\\\"ownersCommitteeDate\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"指该项目物管会/业委会成立时间，信息应根据项目实际情况及时更新维护。\\\"},{\\\"itemName\\\":\\\"是否封园\\\",\\\"itemCode\\\":\\\"isParkClose\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"指该项目是否还有后续批次需要销售接管。\\\"},{\\\"itemName\\\":\\\"在管户数\\\",\\\"itemCode\\\":\\\"manageHouseholds\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"该项目已接管计费空间数量\\\"},{\\\"itemName\\\":\\\"计划撤场时间\\\",\\\"itemCode\\\":\\\"planLeaveDate\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"实际撤场时间\\\",\\\"itemCode\\\":\\\"realLeaveDate\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"服务专业\\\",\\\"itemCode\\\":\\\"professional\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"资产类型\\\",\\\"itemCode\\\":\\\"assetType\\\",\\\"value\\\":\\\"1\\\"}],\\\"freeChildren\\\":[]},{\\\"itemName\\\":\\\"经营信息\\\",\\\"itemCode\\\":\\\"PROJECT_TEMPLATE_MANAGE\\\",\\\"children\\\":[{\\\"itemName\\\":\\\"物业服务计费方式\\\",\\\"itemCode\\\":\\\"chargeType\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"指物业服务过程中为甲方提供物业服务的计费方式，分为酬金制/包干制：<br/>酬金制：在预收的物业服务资金中按约定比例或者约定数额提取酬金支付给物业管理企业，其余全部用于物业服务合同约定的支出，结余或者不足均由业主享有或者承担的物业服务计费方式<br/>包干制：由业主向物业管理企业支付固定物业服务费用，盈余或者亏损均由物业管理企业享有或者承担的物业服务计费方式。\\\"},{\\\"itemName\\\":\\\"公共收益分摊比例\\\",\\\"itemCode\\\":\\\"divideRatio\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"酬金方式\\\",\\\"itemCode\\\":\\\"prepareType\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"物业服务计费方式=酬金方案时选择1、按人力成本；2、按全年实际成本费用支出；3、按物管费不含税收入总额*比例；4、按固定金额。\\\"},{\\\"itemName\\\":\\\"包干方式\\\",\\\"itemCode\\\":\\\"workWay\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"物业服务计费方式=包干方式时选择1、收费面积*单价；2、人数*人头单价；3、固定月费；4、成本加成\\\"},{\\\"itemName\\\":\\\"是否承担公区能耗\\\",\\\"itemCode\\\":\\\"isCoverPublicAreaEnergy\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"是否存在转售能耗\\\",\\\"itemCode\\\":\\\"hasResaleEnergy\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"是否配置预交费电表\\\",\\\"itemCode\\\":\\\"hasPrepaidMeter\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"停车场是否我方经营\\\",\\\"itemCode\\\":\\\"isParkingSelfOperated\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"车牌是否可重复\\\",\\\"itemCode\\\":\\\"plateIsRepetition\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"是否空置房结算\\\",\\\"itemCode\\\":\\\"isEmptyHouseSettle\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"调价标签\\\",\\\"itemCode\\\":\\\"adjustPriceLabel\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"【该调】当前项目应该提价（亏损/接管时间及物业费执行时间较长/物业费低于周边竞品价格），具体是否启动提价还要看满不满足“能调”和“去调”的条件；<br/>【能调】当前项目应该提价且收费率满意度均高于90%；<br/>【去调】当前项目实际启动提价；<br/>【暂不调价】当前项目暂时不启动提价\\\"},{\\\"itemName\\\":\\\"物业费执行开始日期\\\",\\\"itemCode\\\":\\\"propertyFeeExecutionStartDate\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"物业费水平\\\",\\\"itemCode\\\":\\\"propertyFeeLevel\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"当前项目与周边同等服务标准竞品相比，各业态的物业费单价水平高低：<br/>①若物业费水平高，则表示当前项目在该业态物业费高于同等服务标准竞品；<br/>②若物业费水平持平，则表示当前项目在该业态物业费持平于同等服务标准竞品；<br/>③若物业费水平低，则表示当前项目在该业态物业费低于等服务标准竞品；\\\"},{\\\"itemName\\\":\\\"容积率\\\",\\\"itemCode\\\":\\\"plotRatio\\\",\\\"value\\\":\\\"1\\\"}],\\\"freeChildren\\\":[]},{\\\"itemName\\\":\\\"地址信息\\\",\\\"itemCode\\\":\\\"PROJECT_TEMPLATE_ADDRESS\\\",\\\"children\\\":[{\\\"itemName\\\":\\\"所在省\\\",\\\"itemCode\\\":\\\"province\\\",\\\"value\\\":\\\"1\\\",\\\"isRequired\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"所在市\\\",\\\"itemCode\\\":\\\"city\\\",\\\"value\\\":\\\"1\\\",\\\"isRequired\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"详细地址\\\",\\\"itemCode\\\":\\\"detailAddr\\\",\\\"value\\\":\\\"1\\\",\\\"isRequired\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"经度\\\",\\\"itemCode\\\":\\\"longitude\\\",\\\"value\\\":\\\"1\\\",\\\"isRequired\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"纬度\\\",\\\"itemCode\\\":\\\"latitude\\\",\\\"value\\\":\\\"1\\\",\\\"isRequired\\\":\\\"1\\\"}],\\\"freeChildren\\\":[]},{\\\"itemName\\\":\\\"备注\\\",\\\"itemCode\\\":\\\"PROJECT_TEMPLATE_REMARK\\\",\\\"children\\\":[{\\\"itemName\\\":\\\"备注\\\",\\\"itemCode\\\":\\\"remark\\\",\\\"value\\\":\\\"1\\\"}],\\\"freeChildren\\\":[]},{\\\"itemName\\\":\\\"项目标签\\\",\\\"itemCode\\\":\\\"PROJECT_TAG\\\",\\\"children\\\":[{\\\"itemName\\\":\\\"地产\\\",\\\"itemCode\\\":\\\"REAL-ESTATE\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"住宅\\\",\\\"itemCode\\\":\\\"RESISDENCE\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"园区\\\",\\\"itemCode\\\":\\\"PARK\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"公寓\\\",\\\"itemCode\\\":\\\"LOFT\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"测试\\\",\\\"itemCode\\\":\\\"ceshi\\\",\\\"value\\\":\\\"1\\\"}],\\\"freeChildren\\\":[]}]\"}"
+								},
+								"url": {
+									"raw": "{{url}}{{yw}}projectTemplate/add",
+									"host": [
+										"{{url}}{{yw}}projectTemplate"
+									],
+									"path": [
+										"add"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "新增-档案模板已存在",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"状态码验证\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"    pm.expect(pm.response.json().code).to.eql('500');\r",
+											"    pm.expect(pm.response.json().message).to.include('名称已存在');\r",
+											"});\r",
+											"\r",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "content-type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\"name\":\"测试\",\"applicableBusiness\":[\"3\"],\"template\":\"[{\\\"itemName\\\":\\\"基础信息\\\",\\\"itemCode\\\":\\\"PROJECT_TEMPLATE_BASE\\\",\\\"children\\\":[{\\\"itemName\\\":\\\"项目名称\\\",\\\"itemCode\\\":\\\"name\\\",\\\"value\\\":\\\"1\\\",\\\"isRequired\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"项目ID\\\",\\\"itemCode\\\":\\\"idCard\\\",\\\"value\\\":\\\"1\\\",\\\"isRequired\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"项目主业态\\\",\\\"itemCode\\\":\\\"mainBusiness\\\",\\\"value\\\":\\\"1\\\",\\\"isRequired\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"细分业态\\\",\\\"itemCode\\\":\\\"detailBusiness\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"业权类型\\\",\\\"itemCode\\\":\\\"titleType\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"指用于描述项目的产权形式，项目是单一产权，还是分散的产权，便于商写业务了解项目的产权信息，进行针对性服务，收费率考核等。<br/>单一业权：该项目为单一产权人所有；<br/>多产权：有两个及以上产权人的项目，多见于散售型写字楼。\\\"},{\\\"itemName\\\":\\\"项目等级\\\",\\\"itemCode\\\":\\\"level\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"所属区域\\\",\\\"itemCode\\\":\\\"area\\\",\\\"value\\\":\\\"1\\\",\\\"isRequired\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"项目属性\\\",\\\"itemCode\\\":\\\"attribute\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"按项目接管的形态，分为真实和虚拟。若其有围合空间、实体楼栋或客户，则为真实项目；若其仅为挂合同账单或委托咨询类业务，则为虚拟项目。\\\"},{\\\"itemName\\\":\\\"项目雅称\\\",\\\"itemCode\\\":\\\"alias\\\",\\\"value\\\":\\\"1\\\"}],\\\"freeChildren\\\":[]},{\\\"itemName\\\":\\\"运营信息\\\",\\\"itemCode\\\":\\\"PROJECT_TEMPLATE_OPERATE\\\",\\\"children\\\":[{\\\"itemName\\\":\\\"接管类型\\\",\\\"itemCode\\\":\\\"takeOverType\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"指项目的获取来源。<br/>自管：指的是项目由龙湖开发、持有或运营，后期物业由龙湖智慧服务接管运营的项目；<br/>外拓：指的是项目非龙湖地产开发、持有或运营，后期物业由龙湖物业服务接管运营的项目，即龙湖物业服务通过对外市场拓展获得接管的项目。\\\"},{\\\"itemName\\\":\\\"接管状态\\\",\\\"itemCode\\\":\\\"takeOverStatus\\\",\\\"value\\\":\\\"1\\\",\\\"isRequired\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"是否可接管\\\",\\\"itemCode\\\":\\\"canTake\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"指签订执行合同创建运营项目后，判断此项目是否可实际接管，用于记录统计哪些项目在签订合同后发生了流失。<br/>因终止与甲方合作关系，物业项目团队并未实际进场接管，后期也无法接管，即为否。\\\",\\\"isRequired\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"物业首次接管时间\\\",\\\"itemCode\\\":\\\"firstTakeDate\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"指首次实际接管该项目提供物业服务的时间点\\\",\\\"isRequired\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"合同签约日期\\\",\\\"itemCode\\\":\\\"signDate\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"指物业服务合同或前期物业服务合同签订日期\\\"},{\\\"itemName\\\":\\\"项目服务开始日期\\\",\\\"itemCode\\\":\\\"projectStartDate\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"当前执行的《物业服务合同》或《前期物业服务协议》的日期，以合同信息为准。\\\"},{\\\"itemName\\\":\\\"项目服务结束日期\\\",\\\"itemCode\\\":\\\"projectEndDate\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"当前执行的《物业服务合同》或《前期物业服务协议》的日期，以合同信息为准。\\\"},{\\\"itemName\\\":\\\"在管建筑面积\\\",\\\"itemCode\\\":\\\"feeArea\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"指项目实际管理的建筑面积\\\"},{\\\"itemName\\\":\\\"待接管建筑面积\\\",\\\"itemCode\\\":\\\"willTakeOverArea\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"已签订物业服务合同或前期物业服务合同，暂未接管，但确定后期会接管的项目管理面积。\\\"},{\\\"itemName\\\":\\\"在管计费面积\\\",\\\"itemCode\\\":\\\"feeCalculateArea\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"指项目实际管理的收费面积\\\"},{\\\"itemName\\\":\\\"最高建筑高度\\\",\\\"itemCode\\\":\\\"maxHeight\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"是否成立业委会\\\",\\\"itemCode\\\":\\\"hasOwnersCommittee\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"指该项目是否成立物管会/业委会，信息应根据项目实际情况及时更新维护。<br/>枚举值：是-已成立/否-未成立/否-成立中\\\"},{\\\"itemName\\\":\\\"业委会成立时间\\\",\\\"itemCode\\\":\\\"ownersCommitteeDate\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"指该项目物管会/业委会成立时间，信息应根据项目实际情况及时更新维护。\\\"},{\\\"itemName\\\":\\\"是否封园\\\",\\\"itemCode\\\":\\\"isParkClose\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"指该项目是否还有后续批次需要销售接管。\\\"},{\\\"itemName\\\":\\\"在管户数\\\",\\\"itemCode\\\":\\\"manageHouseholds\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"该项目已接管计费空间数量\\\"},{\\\"itemName\\\":\\\"计划撤场时间\\\",\\\"itemCode\\\":\\\"planLeaveDate\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"实际撤场时间\\\",\\\"itemCode\\\":\\\"realLeaveDate\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"服务专业\\\",\\\"itemCode\\\":\\\"professional\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"资产类型\\\",\\\"itemCode\\\":\\\"assetType\\\",\\\"value\\\":\\\"1\\\"}],\\\"freeChildren\\\":[]},{\\\"itemName\\\":\\\"经营信息\\\",\\\"itemCode\\\":\\\"PROJECT_TEMPLATE_MANAGE\\\",\\\"children\\\":[{\\\"itemName\\\":\\\"物业服务计费方式\\\",\\\"itemCode\\\":\\\"chargeType\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"指物业服务过程中为甲方提供物业服务的计费方式，分为酬金制/包干制：<br/>酬金制：在预收的物业服务资金中按约定比例或者约定数额提取酬金支付给物业管理企业，其余全部用于物业服务合同约定的支出，结余或者不足均由业主享有或者承担的物业服务计费方式<br/>包干制：由业主向物业管理企业支付固定物业服务费用，盈余或者亏损均由物业管理企业享有或者承担的物业服务计费方式。\\\"},{\\\"itemName\\\":\\\"公共收益分摊比例\\\",\\\"itemCode\\\":\\\"divideRatio\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"酬金方式\\\",\\\"itemCode\\\":\\\"prepareType\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"物业服务计费方式=酬金方案时选择1、按人力成本；2、按全年实际成本费用支出；3、按物管费不含税收入总额*比例；4、按固定金额。\\\"},{\\\"itemName\\\":\\\"包干方式\\\",\\\"itemCode\\\":\\\"workWay\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"物业服务计费方式=包干方式时选择1、收费面积*单价；2、人数*人头单价；3、固定月费；4、成本加成\\\"},{\\\"itemName\\\":\\\"是否承担公区能耗\\\",\\\"itemCode\\\":\\\"isCoverPublicAreaEnergy\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"是否存在转售能耗\\\",\\\"itemCode\\\":\\\"hasResaleEnergy\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"是否配置预交费电表\\\",\\\"itemCode\\\":\\\"hasPrepaidMeter\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"停车场是否我方经营\\\",\\\"itemCode\\\":\\\"isParkingSelfOperated\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"车牌是否可重复\\\",\\\"itemCode\\\":\\\"plateIsRepetition\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"是否空置房结算\\\",\\\"itemCode\\\":\\\"isEmptyHouseSettle\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"调价标签\\\",\\\"itemCode\\\":\\\"adjustPriceLabel\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"【该调】当前项目应该提价（亏损/接管时间及物业费执行时间较长/物业费低于周边竞品价格），具体是否启动提价还要看满不满足“能调”和“去调”的条件；<br/>【能调】当前项目应该提价且收费率满意度均高于90%；<br/>【去调】当前项目实际启动提价；<br/>【暂不调价】当前项目暂时不启动提价\\\"},{\\\"itemName\\\":\\\"物业费执行开始日期\\\",\\\"itemCode\\\":\\\"propertyFeeExecutionStartDate\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"物业费水平\\\",\\\"itemCode\\\":\\\"propertyFeeLevel\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"当前项目与周边同等服务标准竞品相比，各业态的物业费单价水平高低：<br/>①若物业费水平高，则表示当前项目在该业态物业费高于同等服务标准竞品；<br/>②若物业费水平持平，则表示当前项目在该业态物业费持平于同等服务标准竞品；<br/>③若物业费水平低，则表示当前项目在该业态物业费低于等服务标准竞品；\\\"},{\\\"itemName\\\":\\\"容积率\\\",\\\"itemCode\\\":\\\"plotRatio\\\",\\\"value\\\":\\\"1\\\"}],\\\"freeChildren\\\":[]},{\\\"itemName\\\":\\\"地址信息\\\",\\\"itemCode\\\":\\\"PROJECT_TEMPLATE_ADDRESS\\\",\\\"children\\\":[{\\\"itemName\\\":\\\"所在省\\\",\\\"itemCode\\\":\\\"province\\\",\\\"value\\\":\\\"1\\\",\\\"isRequired\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"所在市\\\",\\\"itemCode\\\":\\\"city\\\",\\\"value\\\":\\\"1\\\",\\\"isRequired\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"详细地址\\\",\\\"itemCode\\\":\\\"detailAddr\\\",\\\"value\\\":\\\"1\\\",\\\"isRequired\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"经度\\\",\\\"itemCode\\\":\\\"longitude\\\",\\\"value\\\":\\\"1\\\",\\\"isRequired\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"纬度\\\",\\\"itemCode\\\":\\\"latitude\\\",\\\"value\\\":\\\"1\\\",\\\"isRequired\\\":\\\"1\\\"}],\\\"freeChildren\\\":[]},{\\\"itemName\\\":\\\"备注\\\",\\\"itemCode\\\":\\\"PROJECT_TEMPLATE_REMARK\\\",\\\"children\\\":[{\\\"itemName\\\":\\\"备注\\\",\\\"itemCode\\\":\\\"remark\\\",\\\"value\\\":\\\"1\\\"}],\\\"freeChildren\\\":[]},{\\\"itemName\\\":\\\"项目标签\\\",\\\"itemCode\\\":\\\"PROJECT_TAG\\\",\\\"children\\\":[{\\\"itemName\\\":\\\"地产\\\",\\\"itemCode\\\":\\\"REAL-ESTATE\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"住宅\\\",\\\"itemCode\\\":\\\"RESISDENCE\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"园区\\\",\\\"itemCode\\\":\\\"PARK\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"公寓\\\",\\\"itemCode\\\":\\\"LOFT\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"测试\\\",\\\"itemCode\\\":\\\"ceshi\\\",\\\"value\\\":\\\"1\\\"}],\\\"freeChildren\\\":[]}]\"}"
+								},
+								"url": {
+									"raw": "{{url}}{{yw}}projectTemplate/add",
+									"host": [
+										"{{url}}{{yw}}projectTemplate"
+									],
+									"path": [
+										"add"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "新增-所选业态已经被其他模板使用",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"状态码验证\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"    pm.expect(pm.response.json().code).to.eql('500');\r",
+											"    pm.expect(pm.response.json().message).to.include('已经被其他模板使用');\r",
+											"});\r",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "content-type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\"name\":\"测\",\"applicableBusiness\":[\"2\"],\"template\":\"[{\\\"itemName\\\":\\\"基础信息\\\",\\\"itemCode\\\":\\\"PROJECT_TEMPLATE_BASE\\\",\\\"children\\\":[{\\\"itemName\\\":\\\"项目名称\\\",\\\"itemCode\\\":\\\"name\\\",\\\"value\\\":\\\"1\\\",\\\"isRequired\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"项目ID\\\",\\\"itemCode\\\":\\\"idCard\\\",\\\"value\\\":\\\"1\\\",\\\"isRequired\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"项目主业态\\\",\\\"itemCode\\\":\\\"mainBusiness\\\",\\\"value\\\":\\\"1\\\",\\\"isRequired\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"细分业态\\\",\\\"itemCode\\\":\\\"detailBusiness\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"业权类型\\\",\\\"itemCode\\\":\\\"titleType\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"指用于描述项目的产权形式，项目是单一产权，还是分散的产权，便于商写业务了解项目的产权信息，进行针对性服务，收费率考核等。<br/>单一业权：该项目为单一产权人所有；<br/>多产权：有两个及以上产权人的项目，多见于散售型写字楼。\\\"},{\\\"itemName\\\":\\\"项目等级\\\",\\\"itemCode\\\":\\\"level\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"所属区域\\\",\\\"itemCode\\\":\\\"area\\\",\\\"value\\\":\\\"1\\\",\\\"isRequired\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"项目属性\\\",\\\"itemCode\\\":\\\"attribute\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"按项目接管的形态，分为真实和虚拟。若其有围合空间、实体楼栋或客户，则为真实项目；若其仅为挂合同账单或委托咨询类业务，则为虚拟项目。\\\"},{\\\"itemName\\\":\\\"项目雅称\\\",\\\"itemCode\\\":\\\"alias\\\",\\\"value\\\":\\\"1\\\"}],\\\"freeChildren\\\":[]},{\\\"itemName\\\":\\\"运营信息\\\",\\\"itemCode\\\":\\\"PROJECT_TEMPLATE_OPERATE\\\",\\\"children\\\":[{\\\"itemName\\\":\\\"接管类型\\\",\\\"itemCode\\\":\\\"takeOverType\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"指项目的获取来源。<br/>自管：指的是项目由龙湖开发、持有或运营，后期物业由龙湖智慧服务接管运营的项目；<br/>外拓：指的是项目非龙湖地产开发、持有或运营，后期物业由龙湖物业服务接管运营的项目，即龙湖物业服务通过对外市场拓展获得接管的项目。\\\"},{\\\"itemName\\\":\\\"接管状态\\\",\\\"itemCode\\\":\\\"takeOverStatus\\\",\\\"value\\\":\\\"1\\\",\\\"isRequired\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"是否可接管\\\",\\\"itemCode\\\":\\\"canTake\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"指签订执行合同创建运营项目后，判断此项目是否可实际接管，用于记录统计哪些项目在签订合同后发生了流失。<br/>因终止与甲方合作关系，物业项目团队并未实际进场接管，后期也无法接管，即为否。\\\",\\\"isRequired\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"物业首次接管时间\\\",\\\"itemCode\\\":\\\"firstTakeDate\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"指首次实际接管该项目提供物业服务的时间点\\\",\\\"isRequired\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"合同签约日期\\\",\\\"itemCode\\\":\\\"signDate\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"指物业服务合同或前期物业服务合同签订日期\\\"},{\\\"itemName\\\":\\\"项目服务开始日期\\\",\\\"itemCode\\\":\\\"projectStartDate\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"当前执行的《物业服务合同》或《前期物业服务协议》的日期，以合同信息为准。\\\"},{\\\"itemName\\\":\\\"项目服务结束日期\\\",\\\"itemCode\\\":\\\"projectEndDate\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"当前执行的《物业服务合同》或《前期物业服务协议》的日期，以合同信息为准。\\\"},{\\\"itemName\\\":\\\"在管建筑面积\\\",\\\"itemCode\\\":\\\"feeArea\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"指项目实际管理的建筑面积\\\"},{\\\"itemName\\\":\\\"待接管建筑面积\\\",\\\"itemCode\\\":\\\"willTakeOverArea\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"已签订物业服务合同或前期物业服务合同，暂未接管，但确定后期会接管的项目管理面积。\\\"},{\\\"itemName\\\":\\\"在管计费面积\\\",\\\"itemCode\\\":\\\"feeCalculateArea\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"指项目实际管理的收费面积\\\"},{\\\"itemName\\\":\\\"最高建筑高度\\\",\\\"itemCode\\\":\\\"maxHeight\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"是否成立业委会\\\",\\\"itemCode\\\":\\\"hasOwnersCommittee\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"指该项目是否成立物管会/业委会，信息应根据项目实际情况及时更新维护。<br/>枚举值：是-已成立/否-未成立/否-成立中\\\"},{\\\"itemName\\\":\\\"业委会成立时间\\\",\\\"itemCode\\\":\\\"ownersCommitteeDate\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"指该项目物管会/业委会成立时间，信息应根据项目实际情况及时更新维护。\\\"},{\\\"itemName\\\":\\\"是否封园\\\",\\\"itemCode\\\":\\\"isParkClose\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"指该项目是否还有后续批次需要销售接管。\\\"},{\\\"itemName\\\":\\\"在管户数\\\",\\\"itemCode\\\":\\\"manageHouseholds\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"该项目已接管计费空间数量\\\"},{\\\"itemName\\\":\\\"计划撤场时间\\\",\\\"itemCode\\\":\\\"planLeaveDate\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"实际撤场时间\\\",\\\"itemCode\\\":\\\"realLeaveDate\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"服务专业\\\",\\\"itemCode\\\":\\\"professional\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"资产类型\\\",\\\"itemCode\\\":\\\"assetType\\\",\\\"value\\\":\\\"1\\\"}],\\\"freeChildren\\\":[]},{\\\"itemName\\\":\\\"经营信息\\\",\\\"itemCode\\\":\\\"PROJECT_TEMPLATE_MANAGE\\\",\\\"children\\\":[{\\\"itemName\\\":\\\"物业服务计费方式\\\",\\\"itemCode\\\":\\\"chargeType\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"指物业服务过程中为甲方提供物业服务的计费方式，分为酬金制/包干制：<br/>酬金制：在预收的物业服务资金中按约定比例或者约定数额提取酬金支付给物业管理企业，其余全部用于物业服务合同约定的支出，结余或者不足均由业主享有或者承担的物业服务计费方式<br/>包干制：由业主向物业管理企业支付固定物业服务费用，盈余或者亏损均由物业管理企业享有或者承担的物业服务计费方式。\\\"},{\\\"itemName\\\":\\\"公共收益分摊比例\\\",\\\"itemCode\\\":\\\"divideRatio\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"酬金方式\\\",\\\"itemCode\\\":\\\"prepareType\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"物业服务计费方式=酬金方案时选择1、按人力成本；2、按全年实际成本费用支出；3、按物管费不含税收入总额*比例；4、按固定金额。\\\"},{\\\"itemName\\\":\\\"包干方式\\\",\\\"itemCode\\\":\\\"workWay\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"物业服务计费方式=包干方式时选择1、收费面积*单价；2、人数*人头单价；3、固定月费；4、成本加成\\\"},{\\\"itemName\\\":\\\"是否承担公区能耗\\\",\\\"itemCode\\\":\\\"isCoverPublicAreaEnergy\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"是否存在转售能耗\\\",\\\"itemCode\\\":\\\"hasResaleEnergy\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"是否配置预交费电表\\\",\\\"itemCode\\\":\\\"hasPrepaidMeter\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"停车场是否我方经营\\\",\\\"itemCode\\\":\\\"isParkingSelfOperated\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"车牌是否可重复\\\",\\\"itemCode\\\":\\\"plateIsRepetition\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"是否空置房结算\\\",\\\"itemCode\\\":\\\"isEmptyHouseSettle\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"调价标签\\\",\\\"itemCode\\\":\\\"adjustPriceLabel\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"【该调】当前项目应该提价（亏损/接管时间及物业费执行时间较长/物业费低于周边竞品价格），具体是否启动提价还要看满不满足“能调”和“去调”的条件；<br/>【能调】当前项目应该提价且收费率满意度均高于90%；<br/>【去调】当前项目实际启动提价；<br/>【暂不调价】当前项目暂时不启动提价\\\"},{\\\"itemName\\\":\\\"物业费执行开始日期\\\",\\\"itemCode\\\":\\\"propertyFeeExecutionStartDate\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"物业费水平\\\",\\\"itemCode\\\":\\\"propertyFeeLevel\\\",\\\"value\\\":\\\"1\\\",\\\"tip\\\":\\\"当前项目与周边同等服务标准竞品相比，各业态的物业费单价水平高低：<br/>①若物业费水平高，则表示当前项目在该业态物业费高于同等服务标准竞品；<br/>②若物业费水平持平，则表示当前项目在该业态物业费持平于同等服务标准竞品；<br/>③若物业费水平低，则表示当前项目在该业态物业费低于等服务标准竞品；\\\"},{\\\"itemName\\\":\\\"容积率\\\",\\\"itemCode\\\":\\\"plotRatio\\\",\\\"value\\\":\\\"1\\\"}],\\\"freeChildren\\\":[]},{\\\"itemName\\\":\\\"地址信息\\\",\\\"itemCode\\\":\\\"PROJECT_TEMPLATE_ADDRESS\\\",\\\"children\\\":[{\\\"itemName\\\":\\\"所在省\\\",\\\"itemCode\\\":\\\"province\\\",\\\"value\\\":\\\"1\\\",\\\"isRequired\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"所在市\\\",\\\"itemCode\\\":\\\"city\\\",\\\"value\\\":\\\"1\\\",\\\"isRequired\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"详细地址\\\",\\\"itemCode\\\":\\\"detailAddr\\\",\\\"value\\\":\\\"1\\\",\\\"isRequired\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"经度\\\",\\\"itemCode\\\":\\\"longitude\\\",\\\"value\\\":\\\"1\\\",\\\"isRequired\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"纬度\\\",\\\"itemCode\\\":\\\"latitude\\\",\\\"value\\\":\\\"1\\\",\\\"isRequired\\\":\\\"1\\\"}],\\\"freeChildren\\\":[]},{\\\"itemName\\\":\\\"备注\\\",\\\"itemCode\\\":\\\"PROJECT_TEMPLATE_REMARK\\\",\\\"children\\\":[{\\\"itemName\\\":\\\"备注\\\",\\\"itemCode\\\":\\\"remark\\\",\\\"value\\\":\\\"1\\\"}],\\\"freeChildren\\\":[]},{\\\"itemName\\\":\\\"项目标签\\\",\\\"itemCode\\\":\\\"PROJECT_TAG\\\",\\\"children\\\":[{\\\"itemName\\\":\\\"地产\\\",\\\"itemCode\\\":\\\"REAL-ESTATE\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"住宅\\\",\\\"itemCode\\\":\\\"RESISDENCE\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"园区\\\",\\\"itemCode\\\":\\\"PARK\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"公寓\\\",\\\"itemCode\\\":\\\"LOFT\\\",\\\"value\\\":\\\"1\\\"},{\\\"itemName\\\":\\\"测试\\\",\\\"itemCode\\\":\\\"ceshi\\\",\\\"value\\\":\\\"1\\\"}],\\\"freeChildren\\\":[]}]\"}"
+								},
+								"url": {
+									"raw": "{{url}}{{yw}}projectTemplate/add",
+									"host": [
+										"{{url}}{{yw}}projectTemplate"
+									],
+									"path": [
+										"add"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "删除",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"状态码验证\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"    pm.expect(pm.response.json().code).to.eql('200');\r",
+											"    pm.expect(pm.response.json().message).to.eql('ok');\r",
+											"    pm.expect(pm.response.json().data).to.be.true;\r",
+											"});\r",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "content-type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\"id\":\"{{addData}}\"}"
+								},
+								"url": {
+									"raw": "{{url}}{{yw}}projectTemplate/delete",
+									"host": [
+										"{{url}}{{yw}}projectTemplate"
+									],
+									"path": [
+										"delete"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "客户档案",
+					"item": [
+						{
+							"name": "项目视角",
+							"item": [
+								{
+									"name": "户位详情",
+									"item": [
+										{
+											"name": "获取报事工单列表",
+											"event": [
+												{
+													"listen": "prerequest",
+													"script": {
+														"exec": [
+															""
+														],
+														"type": "text/javascript"
+													}
+												},
+												{
+													"listen": "test",
+													"script": {
+														"exec": [
+															"pm.test(\"状态码验证\", function () {\r",
+															"    pm.response.to.have.status(200);\r",
+															"    pm.expect(pm.response.json().code).to.eql('200');\r",
+															"    pm.expect(pm.response.json().message).to.eql('ok');\r",
+															"});\r",
+															"\r",
+															"pm.test(\"列表结构验证\",function(){\r",
+															"    var Data = pm.response.json().data;\r",
+															"    var list = Data.list;\r",
+															"    pm.expect(Data).to.be.an('object');\r",
+															"    pm.expect(list).to.be.an('array');\r",
+															"    pm.expect(Data.page).to.be.an('object')\r",
+															"});\r",
+															"\r",
+															"pm.test(\"列表结构验证\",function(){\r",
+															"    var Data = pm.response.json().data;\r",
+															"    pm.expect(Data).to.be.an('object');\r",
+															"});\r",
+															"\r",
+															"pm.test(\"列表项字段验证\",function(){\r",
+															"    //有数据则验证字段，无数据跳过\r",
+															"    var list = pm.response.json().data.list;\r",
+															"    list.forEach(item =>{\r",
+															"        pm.expect(item).to.include.keys(['roomName','s2Name','s3Name','roomChargeArea','saleStatus','decorationStatus']);\r",
+															"    });\r",
+															"});"
+														],
+														"type": "text/javascript"
+													}
+												}
+											],
+											"request": {
+												"method": "POST",
+												"header": [
+													{
+														"key": "content-type",
+														"value": "application/json",
+														"type": "text"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\r\n  \"current\": 1,\r\n  \"pageSize\": 10,\r\n  \"projectId\": \"1145376489156699821\",\r\n  \"buId\": \"1170671218786136973\"\r\n}"
+												},
+												"url": {
+													"raw": "{{url}}{{yw}}enterpriseuser-server/customer-room/workReportList",
+													"host": [
+														"{{url}}{{yw}}enterpriseuser-server"
+													],
+													"path": [
+														"customer-room",
+														"workReportList"
+													]
+												}
+											},
+											"response": []
+										},
+										{
+											"name": "获取投诉工单列表",
+											"event": [
+												{
+													"listen": "test",
+													"script": {
+														"exec": [
+															"pm.test(\"状态码验证\", function () {\r",
+															"    pm.response.to.have.status(200);\r",
+															"    pm.expect(pm.response.json().code).to.eql('200');\r",
+															"    pm.expect(pm.response.json().message).to.eql('ok');\r",
+															"});\r",
+															"\r",
+															"pm.test(\"列表结构验证\",function(){\r",
+															"    var Data = pm.response.json().data;\r",
+															"    pm.expect(Data).to.be.an('array');\r",
+															"});\r",
+															"\r",
+															"pm.test(\"列表项字段验证\",function(){\r",
+															"    //有数据则验证字段，无数据跳过\r",
+															"    var list = pm.response.json().data;\r",
+															"    list.forEach(item =>{\r",
+															"        pm.expect(item).to.include.keys(['reportRoomId','count','reasonType']);\r",
+															"    });\r",
+															"});"
+														],
+														"type": "text/javascript"
+													}
+												}
+											],
+											"request": {
+												"method": "POST",
+												"header": [
+													{
+														"key": "content-type",
+														"value": "application/json",
+														"type": "text"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\r\n    \"projectId\": \"1145376489156699821\",\r\n    \"buId\": \"1170671218786136973\"\r\n}"
+												},
+												"url": {
+													"raw": "{{url}}{{yw}}enterpriseuser-server/customer-room/workReportCount",
+													"host": [
+														"{{url}}{{yw}}enterpriseuser-server"
+													],
+													"path": [
+														"customer-room",
+														"workReportCount"
+													]
+												}
+											},
+											"response": []
+										},
+										{
+											"name": "获取空间信息",
+											"request": {
+												"method": "POST",
+												"header": [
+													{
+														"key": "content-type",
+														"value": "application/json",
+														"type": "text"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\r\n  \"roomId\": \"1170671218786136973\",\r\n  \"projectId\": \"1145376489156699821\"\r\n}"
+												},
+												"url": {
+													"raw": "{{url}}{{yw}}enterpriseuser-server/customer-room/getByRoomId",
+													"host": [
+														"{{url}}{{yw}}enterpriseuser-server"
+													],
+													"path": [
+														"customer-room",
+														"getByRoomId"
+													]
+												}
+											},
+											"response": []
+										},
+										{
+											"name": "获取房间客户信息",
+											"event": [
+												{
+													"listen": "test",
+													"script": {
+														"exec": [
+															"pm.test(\"状态码验证\", function () {\r",
+															"    pm.response.to.have.status(200);\r",
+															"    pm.expect(pm.response.json().code).to.eql('200');\r",
+															"    pm.expect(pm.response.json().message).to.eql('ok');\r",
+															"});\r",
+															"\r",
+															"pm.test(\"列表结构验证\",function(){\r",
+															"    var Data = pm.response.json().data;\r",
+															"    pm.expect(Data).to.be.an('array');\r",
+															"});\r",
+															"\r",
+															"pm.test(\"列表项字段验证\",function(){\r",
+															"    //有数据则验证字段，无数据跳过\r",
+															"    var list = pm.response.json().data;\r",
+															"    list.forEach(item =>{\r",
+															"        pm.expect(item).to.include.keys(['customerName','identityTypeStr','phone','customerType','isPropertyOwner','isCostBearer']);\r",
+															"    });\r",
+															"});"
+														],
+														"type": "text/javascript"
+													}
+												}
+											],
+											"request": {
+												"method": "POST",
+												"header": [
+													{
+														"key": "content-type",
+														"value": "application/json",
+														"type": "text"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\r\n  \"roomId\": \"1170671218786136973\",\r\n  \"projectId\": \"1145376489156699821\"\r\n}"
+												},
+												"url": {
+													"raw": "{{url}}{{yw}}enterpriseuser-server/customer-room/getCustomerByRoomId",
+													"host": [
+														"{{url}}{{yw}}enterpriseuser-server"
+													],
+													"path": [
+														"customer-room",
+														"getCustomerByRoomId"
+													]
+												}
+											},
+											"response": []
+										}
+									]
+								},
+								{
+									"name": "获取项目视图",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"pm.test(\"状态码验证\", function () {\r",
+													"    pm.response.to.have.status(200);\r",
+													"    pm.expect(pm.response.json().code).to.eql('200');\r",
+													"    pm.expect(pm.response.json().message).to.eql('ok');\r",
+													"    pm.expect(pm.response.json().data).to.eql(\"FUNCTION_VIEW\");\r",
+													"});"
+												],
+												"type": "text/javascript"
+											}
+										}
+									],
+									"protocolProfileBehavior": {
+										"disableBodyPruning": true
+									},
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "content-type",
+												"value": "application/json",
+												"type": "text"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": ""
+										},
+										"url": {
+											"raw": "{{url}}{{yw}}project/getProjectView?r={{$timestamp}}",
+											"host": [
+												"{{url}}{{yw}}project"
+											],
+											"path": [
+												"getProjectView"
+											],
+											"query": [
+												{
+													"key": "r",
+													"value": "{{$timestamp}}"
+												}
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "项目切换",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"pm.test(\"状态码验证\", function () {\r",
+													"    pm.response.to.have.status(200);\r",
+													"    pm.expect(pm.response.json().code).to.eql('200');\r",
+													"    pm.expect(pm.response.json().message).to.eql('ok');\r",
+													"    pm.expect(pm.response.json().data).to.be.true;\r",
+													"});"
+												],
+												"type": "text/javascript"
+											}
+										}
+									],
+									"request": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "content-type",
+												"value": "application/json",
+												"type": "text"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"projectId\": \"1145376489156699821\",\r\n  \"projectName\": \"南京雨花新澍\"\r\n}"
+										},
+										"url": {
+											"raw": "{{url}}{{yw}}project/switchProject",
+											"host": [
+												"{{url}}{{yw}}project"
+											],
+											"path": [
+												"switchProject"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "户位档案查询",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"pm.test(\"状态码验证\", function () {\r",
+													"    pm.response.to.have.status(200);\r",
+													"    pm.expect(pm.response.json().code).to.eql('200');\r",
+													"    pm.expect(pm.response.json().message).to.eql('ok');\r",
+													"});\r",
+													"\r",
+													"pm.test(\"列表结构验证\",function(){\r",
+													"    var Data = pm.response.json().data;\r",
+													"    var list = Data.list;\r",
+													"    pm.expect(Data).to.be.an('object');\r",
+													"    pm.expect(list).to.be.an('array');\r",
+													"    pm.expect(Data.page).to.be.an('object')\r",
+													"});\r",
+													"\r",
+													"pm.test(\"列表项字段验证\",function(){\r",
+													"    //有数据则验证字段，无数据跳过\r",
+													"    var list = pm.response.json().data.list;\r",
+													"    list.forEach(item =>{\r",
+													"        pm.expect(item).to.include.keys(['roomName','businessFormat','isArrearage','decorationStatus','workOrderStatus','usageStatus','costBearer']);\r",
+													"    });\r",
+													"});\r",
+													"\r",
+													"pm.test(\"房间名筛选验证\",function(){\r",
+													"    var list = pm.response.json().data.list;\r",
+													"    var requestBody = JSON.parse(pm.request.body.raw);\r",
+													"    if (requestBody.roomName && requestBody.roomName !== \"\"){\r",
+													"        list.forEach(item => {\r",
+													"            pm.expect(item.roomName).to.include(requestBody.roomName);\r",
+													"        });\r",
+													"    };\r",
+													"});"
+												],
+												"type": "text/javascript"
+											}
+										}
+									],
+									"request": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "content-type",
+												"value": "application/json",
+												"type": "text"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"current\": 1,\r\n    \"pageSize\": 10,\r\n    \"roomName\": \"1001\",\r\n    \"usageStatus\": \"\",\r\n    \"decorationStatus\": \"\",\r\n    \"businessFormat\": \"\",\r\n    \"isArrearage\": \"\",\r\n    \"workOrderStatus\": \"\",\r\n    \"spaceLevel\": \"S1\",\r\n    \"buId\": \"1145376489156699821\",\r\n    \"projectId\": \"1145376489156699821\"\r\n}"
+										},
+										"url": {
+											"raw": "{{url}}{{yw}}enterpriseuser-server/customer-room/pageList",
+											"host": [
+												"{{url}}{{yw}}enterpriseuser-server"
+											],
+											"path": [
+												"customer-room",
+												"pageList"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "重置/查询所有用户档案列表",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"状态码验证\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"    pm.expect(pm.response.json().code).to.eql('200');\r",
+											"    pm.expect(pm.response.json().message).to.eql('ok');\r",
+											"});\r",
+											"\r",
+											"pm.test(\"列表结构验证\",function(){\r",
+											"    var Data = pm.response.json().data;\r",
+											"    var list = Data.list;\r",
+											"    pm.expect(Data).to.be.an('object');\r",
+											"    pm.expect(Data.list).to.be.an('array');\r",
+											"    \r",
+											"    //有数据则验证字段，无数据跳过\r",
+											"    list.forEach(item =>{\r",
+											"        pm.expect(item).to.include.keys(['id','customerType','customerName','phone','createdTime']);\r",
+											"    });\r",
+											"});"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "content-type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\"current\":1,\"pageSize\":10,\"projectIds\":[],\"projectId\":\"\",\"customerName\":\"\",\"phone\":\"\",\"id\":\"\",\"customerTypes\":[],\"status\":\"\"}"
+								},
+								"url": {
+									"raw": "{{url}}{{yw}}enterpriseuser-server/customer/pageList",
+									"host": [
+										"{{url}}{{yw}}enterpriseuser-server"
+									],
+									"path": [
+										"customer",
+										"pageList"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "单查询所有用户档案列表",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"状态码验证\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"    pm.expect(pm.response.json().code).to.eql('200');\r",
+											"    pm.expect(pm.response.json().message).to.eql('ok');\r",
+											"});\r",
+											"\r",
+											"\r",
+											"pm.test(\"用户名称筛选验证\",function(){\r",
+											"    var list = pm.response.json().data.list;\r",
+											"    var requestBody = JSON.parse(pm.request.body.raw);\r",
+											"    if (requestBody.customerName && requestBody.customerName !== \"\"){\r",
+											"        list.forEach(item => {\r",
+											"            pm.expect(item.customerName).to.include(requestBody.customerName);\r",
+											"        });\r",
+											"    };\r",
+											"});\r",
+											"pm.test(\"手机号码筛选验证\",function(){\r",
+											"    var list = pm.response.json().data.list;\r",
+											"    var requestBody = JSON.parse(pm.request.body.raw);\r",
+											"    if (requestBody.phone && requestBody.phone !== \"\"){\r",
+											"        if(requestBody.phone.length === 11){\r",
+											"            list.forEach(item =>{\r",
+											"                pm.expect(item.phone).to.include(requestBody.phone.substring(0,3));\r",
+											"                pm.expect(item.phone).to.include(requestBody.phone.substring(7,11));\r",
+											"            });\r",
+											"        }else\r",
+											"        {\r",
+											"            list.forEach(item =>{\r",
+											"                pm.expect(item.phone).to.include(requestBody.phone);\r",
+											"            });\r",
+											"        };\r",
+											"    };\r",
+											"});\r",
+											"\r",
+											"pm.test(\"客户ID筛选验证\",function(){\r",
+											"    var list = pm.response.json().data.list;\r",
+											"    var requestBody = JSON.parse(pm.request.body.raw);\r",
+											"    if (requestBody.projectId && requestBody.projectId !== \"\"){\r",
+											"        list.forEach(item => {\r",
+											"            pm.expect(item.projectId).to.include(requestBody.projectId);\r",
+											"        });\r",
+											"    };\r",
+											"});\r",
+											"\r",
+											"pm.test(\"客户类型验证\",function(){\r",
+											"    var list = pm.response.json().data.list;\r",
+											"    var requestBody = JSON.parse(pm.request.body.raw);\r",
+											"        if (requestBody.customerTypes && requestBody.customerTypes !== \"\"){\r",
+											"         list.forEach(item => {\r",
+											"             pm.expect(item.customerTypes).to.include(requestBody.customerTypes);\r",
+											"        });\r",
+											"        };\r",
+											"});\r",
+											"\r",
+											"pm.test(\"客户状态验证\",function(){\r",
+											"    var list = pm.response.json().data.list;\r",
+											"    var requestBody = JSON.parse(pm.request.body.raw);\r",
+											"        if (requestBody.projectId){\r",
+											"        list.forEach(item => {\r",
+											"            pm.expect(item.status).to.be.eql(requestBody.status);\r",
+											"        });\r",
+											"        };\r",
+											"});"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "content-type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"current\": 1,\r\n    \"pageSize\": 10,\r\n    \"projectIds\": [],\r\n    \"projectId\": \"\",\r\n    \"customerName\": \"卢\",\r\n    \"phone\": \"\",\r\n    \"id\": \"\",\r\n    \"customerTypes\": [],\r\n    \"status\": \"\"\r\n}"
+								},
+								"url": {
+									"raw": "{{url}}{{yw}}enterpriseuser-server/customer/pageList",
+									"host": [
+										"{{url}}{{yw}}enterpriseuser-server"
+									],
+									"path": [
+										"customer",
+										"pageList"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "获取客户模板字段列表",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"状态码验证\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"    pm.expect(pm.response.json().code).to.eql('200');\r",
+											"    pm.expect(pm.response.json().message).to.eql('ok');\r",
+											"});"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "content-type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\"current\":1,\"pageSize\":10,\"name\":\"\",\"types\":[]}"
+								},
+								"url": {
+									"raw": "{{url}}{{yw}}customerTemplate/fields/getCustomerTemplateFieldsList",
+									"host": [
+										"{{url}}{{yw}}customerTemplate"
+									],
+									"path": [
+										"fields",
+										"getCustomerTemplateFieldsList"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "打开客户模板编辑页",
+							"event": [
+								{
+									"listen": "prerequest",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript"
+									}
+								},
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"状态码验证\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"    pm.expect(pm.response.json().code).to.eql('200');\r",
+											"    pm.expect(pm.response.json().message).to.eql('ok');\r",
+											"});\r",
+											"\r",
+											"pm.test(\"id和name验证\",function(){\r",
+											"    var data = pm.response.json().data;\r",
+											"    pm.expect(data.id).to.be.eql(\"1170687587640424246\");\r",
+											"    pm.expect(data.name).to.be.eql(\"客户模板\");\r",
+											"})\r",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "content-type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": ""
+								},
+								"url": {
+									"raw": "{{url}}{{yw}}customerTemplate/detail?r={{$timestamp}}",
+									"host": [
+										"{{url}}{{yw}}customerTemplate"
+									],
+									"path": [
+										"detail"
+									],
+									"query": [
+										{
+											"key": "r",
+											"value": "{{$timestamp}}"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "保存客户模板",
+							"event": [
+								{
+									"listen": "prerequest",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript"
+									}
+								},
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"状态码验证\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"    pm.expect(pm.response.json().code).to.eql('200');\r",
+											"    pm.expect(pm.response.json().message).to.eql('ok');\r",
+											"});\r",
+											"\r",
+											"pm.test(\"前后id验证\",function(){\r",
+											"    var data = pm.response.json().data;\r",
+											"    pm.expect(data).to.be.eql(\"1170687587640424246\");\r",
+											"})\r",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "content-type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"id\": \"1170687587640424246\",\r\n    \"name\": \"客户模板\",\r\n    \"template\": \"[{\\\"children\\\":[{\\\"value\\\":\\\"1\\\",\\\"disabled\\\":true,\\\"formType\\\":\\\"input\\\",\\\"itemCode\\\":\\\"customerName\\\",\\\"itemName\\\":\\\"客户名称\\\",\\\"required\\\":\\\"1\\\",\\\"switchValue\\\":true},{\\\"value\\\":\\\"1\\\",\\\"disabled\\\":true,\\\"formType\\\":\\\"phone\\\",\\\"itemCode\\\":\\\"phone\\\",\\\"itemName\\\":\\\"客户手机号\\\",\\\"required\\\":\\\"1\\\",\\\"switchValue\\\":true},{\\\"value\\\":\\\"1\\\",\\\"enumKey\\\":\\\"CUSTOMER_CERTIFICATE_TYPE\\\",\\\"disabled\\\":false,\\\"formType\\\":\\\"select\\\",\\\"itemCode\\\":\\\"personalCertificateType\\\",\\\"itemName\\\":\\\"证件类型\\\",\\\"switchValue\\\":true},{\\\"value\\\":\\\"1\\\",\\\"disabled\\\":false,\\\"formType\\\":\\\"input\\\",\\\"itemCode\\\":\\\"personalCertificateNumber\\\",\\\"itemName\\\":\\\"证件号码\\\",\\\"switchValue\\\":true},{\\\"value\\\":\\\"1\\\",\\\"enumKey\\\":\\\"CUSTOMER_GENDER\\\",\\\"disabled\\\":false,\\\"formType\\\":\\\"radio\\\",\\\"itemCode\\\":\\\"gender\\\",\\\"itemName\\\":\\\"性别\\\",\\\"switchValue\\\":true},{\\\"value\\\":\\\"1\\\",\\\"enumKey\\\":\\\"CUSTOMER_NATIONALITY\\\",\\\"disabled\\\":false,\\\"formType\\\":\\\"select\\\",\\\"itemCode\\\":\\\"nationality\\\",\\\"itemName\\\":\\\"国籍\\\",\\\"switchValue\\\":true},{\\\"value\\\":\\\"1\\\",\\\"enumKey\\\":\\\"CUSTOMER_ETHNICITY\\\",\\\"disabled\\\":false,\\\"formType\\\":\\\"select\\\",\\\"itemCode\\\":\\\"ethnicity\\\",\\\"itemName\\\":\\\"民族\\\",\\\"switchValue\\\":true},{\\\"value\\\":\\\"1\\\",\\\"enumKey\\\":\\\"CUSTOMER_INDUSTRY\\\",\\\"disabled\\\":false,\\\"formType\\\":\\\"select\\\",\\\"itemCode\\\":\\\"industry\\\",\\\"itemName\\\":\\\"所属行业\\\",\\\"switchValue\\\":true},{\\\"value\\\":\\\"1\\\",\\\"disabled\\\":false,\\\"formType\\\":\\\"input\\\",\\\"itemCode\\\":\\\"employer\\\",\\\"itemName\\\":\\\"工作单位\\\",\\\"switchValue\\\":true},{\\\"value\\\":\\\"2\\\",\\\"disabled\\\":false,\\\"formType\\\":\\\"upload-img\\\",\\\"itemCode\\\":\\\"idCard\\\",\\\"itemName\\\":\\\"上传证件\\\",\\\"switchValue\\\":true},{\\\"value\\\":\\\"2\\\",\\\"disabled\\\":false,\\\"formType\\\":\\\"upload-img\\\",\\\"itemCode\\\":\\\"avatarUrl\\\",\\\"itemName\\\":\\\"人脸照片\\\",\\\"switchValue\\\":true}],\\\"itemCode\\\":\\\"CUSTOMER_PHYSICAL_PERSON\\\",\\\"itemName\\\":\\\"自然人\\\",\\\"freeChildren\\\":[]},{\\\"children\\\":[{\\\"value\\\":\\\"1\\\",\\\"disabled\\\":true,\\\"formType\\\":\\\"input\\\",\\\"itemCode\\\":\\\"customerName\\\",\\\"itemName\\\":\\\"客户名称\\\",\\\"required\\\":\\\"1\\\",\\\"switchValue\\\":true},{\\\"value\\\":\\\"1\\\",\\\"enumKey\\\":\\\"ORGANIZATION_TYPE\\\",\\\"disabled\\\":false,\\\"formType\\\":\\\"select\\\",\\\"itemCode\\\":\\\"organizationType\\\",\\\"itemName\\\":\\\"组织性质\\\",\\\"switchValue\\\":true},{\\\"value\\\":\\\"1\\\",\\\"enumKey\\\":\\\"LEGAL_CERTIFICATE_TYPE\\\",\\\"disabled\\\":true,\\\"formType\\\":\\\"select\\\",\\\"itemCode\\\":\\\"certificateType\\\",\\\"itemName\\\":\\\"证件类型\\\",\\\"required\\\":\\\"1\\\",\\\"switchValue\\\":true},{\\\"value\\\":\\\"1\\\",\\\"disabled\\\":true,\\\"formType\\\":\\\"input\\\",\\\"itemCode\\\":\\\"certificateNumber\\\",\\\"itemName\\\":\\\"证件号码\\\",\\\"required\\\":\\\"1\\\",\\\"switchValue\\\":true},{\\\"value\\\":\\\"1\\\",\\\"enumKey\\\":\\\"TAX_TYPE\\\",\\\"disabled\\\":false,\\\"formType\\\":\\\"select\\\",\\\"itemCode\\\":\\\"taxType\\\",\\\"itemName\\\":\\\"纳税人类型\\\",\\\"switchValue\\\":true},{\\\"value\\\":\\\"1\\\",\\\"disabled\\\":true,\\\"formType\\\":\\\"input\\\",\\\"itemCode\\\":\\\"dockingPerson\\\",\\\"itemName\\\":\\\"客户对接人\\\",\\\"required\\\":\\\"1\\\",\\\"switchValue\\\":true},{\\\"value\\\":\\\"1\\\",\\\"disabled\\\":true,\\\"formType\\\":\\\"phone\\\",\\\"itemCode\\\":\\\"dockingPhone\\\",\\\"itemName\\\":\\\"对接人电话\\\",\\\"required\\\":\\\"1\\\",\\\"switchValue\\\":true},{\\\"value\\\":\\\"1\\\",\\\"enumKey\\\":\\\"CUSTOMER_INDUSTRY\\\",\\\"disabled\\\":false,\\\"formType\\\":\\\"select\\\",\\\"itemCode\\\":\\\"industry\\\",\\\"itemName\\\":\\\"所属行业\\\",\\\"switchValue\\\":true},{\\\"value\\\":\\\"1\\\",\\\"disabled\\\":false,\\\"formType\\\":\\\"input\\\",\\\"itemCode\\\":\\\"organizationAddress\\\",\\\"itemName\\\":\\\"组织地址\\\",\\\"switchValue\\\":true},{\\\"value\\\":\\\"1\\\",\\\"disabled\\\":false,\\\"formType\\\":\\\"upload-file\\\",\\\"itemCode\\\":\\\"certificateAttachments\\\",\\\"itemName\\\":\\\"上传证件\\\",\\\"switchValue\\\":true}],\\\"itemCode\\\":\\\"CUSTOMER_COMPANY\\\",\\\"itemName\\\":\\\"组织/法人\\\",\\\"freeChildren\\\":[]}]\"\r\n}"
+								},
+								"url": {
+									"raw": "{{url}}{{yw}}customerTemplate/save",
+									"host": [
+										"{{url}}{{yw}}customerTemplate"
+									],
+									"path": [
+										"save"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "新增用户",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"状态码验证\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"    pm.expect(pm.response.json().code).to.eql('200');\r",
+											"    pm.expect(pm.response.json().message).to.eql('ok');\r",
+											"});\r",
+											"\r",
+											"var addData = pm.response.json().data;\r",
+											"pm.environment.set(\"userData\",addData);\r",
+											"var reqbody = JSON.parse(pm.request.body.raw);\r",
+											"pm.environment.set(\"username\",reqbody.customerFunctionVO.customerName);\r",
+											"pm.environment.set(\"userphone\",reqbody.customerFunctionVO.phone);"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "content-type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"customerFunctionVO\": {\r\n        \"id\": \"\",\r\n        \"customerType\": \"NATURAL\",\r\n        \"projectIds\": [],\r\n        \"extendFields\": [],\r\n        \"customerName\": \"测试\",\r\n        \"phone\": \"13041044878\",\r\n        \"personalCertificateType\": \"1\",\r\n        \"personalCertificateNumber\": \"1\",\r\n        \"gender\": \"1\",\r\n        \"nationality\": \"1\",\r\n        \"ethnicity\": \"1\",\r\n        \"industry\": \"1\",\r\n        \"employer\": \"1\",\r\n        \"idCard\": null,\r\n        \"avatarUrl\": null\r\n    },\r\n    \"customerProjects\": [],\r\n    \"customerParkings\": [],\r\n    \"customerRooms\": []\r\n}"
+								},
+								"url": {
+									"raw": "{{url}}{{yw}}enterpriseuser-server/customer/create-customer-function",
+									"host": [
+										"{{url}}{{yw}}enterpriseuser-server"
+									],
+									"path": [
+										"customer",
+										"create-customer-function"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "新增用户-验证同名",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"状态码验证\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"    pm.expect(pm.response.json().code).to.eql('CU0001');\r",
+											"    pm.expect(pm.response.json().message).to.eql('客户已存在');\r",
+											"});"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "content-type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{url}}{{yw}}enterpriseuser-server/customer/create-customer-function",
+									"host": [
+										"{{url}}{{yw}}enterpriseuser-server"
+									],
+									"path": [
+										"customer",
+										"create-customer-function"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "多条件查询所有用户档案列表",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"状态码验证\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"    pm.expect(pm.response.json().code).to.eql('200');\r",
+											"    pm.expect(pm.response.json().message).to.eql('ok');\r",
+											"});\r",
+											"\r",
+											"\r",
+											"pm.test(\"用户名称筛选验证\",function(){\r",
+											"    var list = pm.response.json().data.list;\r",
+											"    var requestBody = JSON.parse(pm.request.body.raw);\r",
+											"    if (requestBody.customerName && requestBody.customerName !== \"\"){\r",
+											"        list.forEach(item => {\r",
+											"            pm.expect(item.customerName).to.include(requestBody.customerName);\r",
+											"        });\r",
+											"    };\r",
+											"});\r",
+											"pm.test(\"手机号码筛选验证\",function(){\r",
+											"    var list = pm.response.json().data.list;\r",
+											"    var requestBody = JSON.parse(pm.request.body.raw);\r",
+											"    if (requestBody.phone && requestBody.phone !== \"\"){\r",
+											"        if(requestBody.phone.length === 11){\r",
+											"            list.forEach(item =>{\r",
+											"                pm.expect(item.phone).to.include(requestBody.phone.substring(0,3));\r",
+											"                pm.expect(item.phone).to.include(requestBody.phone.substring(7,11));\r",
+											"            });\r",
+											"        }else\r",
+											"        {\r",
+											"            list.forEach(item =>{\r",
+											"                pm.expect(item.phone).to.include(requestBody.phone);\r",
+											"            });\r",
+											"        };\r",
+											"    };\r",
+											"});\r",
+											"\r",
+											"pm.test(\"客户ID筛选验证\",function(){\r",
+											"    var list = pm.response.json().data.list;\r",
+											"    var requestBody = JSON.parse(pm.request.body.raw);\r",
+											"    if (requestBody.projectId && requestBody.projectId !== \"\"){\r",
+											"        list.forEach(item => {\r",
+											"            pm.expect(item.projectId).to.include(requestBody.projectId);\r",
+											"        });\r",
+											"    };\r",
+											"});\r",
+											"\r",
+											"pm.test(\"客户类型验证\",function(){\r",
+											"    var list = pm.response.json().data.list;\r",
+											"    var requestBody = JSON.parse(pm.request.body.raw);\r",
+											"        if (requestBody.customerTypes && requestBody.customerTypes !== \"\"){\r",
+											"         list.forEach(item => {\r",
+											"             pm.expect(item.customerTypes).to.include(requestBody.customerTypes);\r",
+											"        });\r",
+											"        };\r",
+											"});\r",
+											"\r",
+											"pm.test(\"客户状态验证\",function(){\r",
+											"    var list = pm.response.json().data.list;\r",
+											"    var requestBody = JSON.parse(pm.request.body.raw);\r",
+											"        if (requestBody.projectId){\r",
+											"        list.forEach(item => {\r",
+											"            pm.expect(item.status).to.be.eql(requestBody.status);\r",
+											"        });\r",
+											"        };\r",
+											"});"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "content-type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"current\": 1,\r\n    \"pageSize\": 10,\r\n    \"projectIds\": [],\r\n    \"projectId\": \"\",\r\n    \"customerName\": {{username}},\r\n    \"phone\": {{userphone}},\r\n    \"id\": \"\",\r\n    \"customerTypes\": [],\r\n    \"status\": 1\r\n}"
+								},
+								"url": {
+									"raw": "{{url}}{{yw}}enterpriseuser-server/customer/pageList",
+									"host": [
+										"{{url}}{{yw}}enterpriseuser-server"
+									],
+									"path": [
+										"customer",
+										"pageList"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "空间划分",
+					"item": [
+						{
+							"name": "楼栋列表查询",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"状态码验证\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"    pm.expect(pm.response.json().code).to.eql('200');\r",
+											"    pm.expect(pm.response.json().message).to.eql('ok');\r",
+											"});\r",
+											"\r",
+											"pm.test(\"列表结构验证\",function(){\r",
+											"    var Data = pm.response.json().data;\r",
+											"    var list = Data.list;\r",
+											"    pm.expect(Data).to.be.an('object');\r",
+											"    pm.expect(Data.list).to.be.an('array');\r",
+											"    pm.expect(data.page).to.be.an('object');\r",
+											"    \r",
+											"    //有数据则验证字段，无数据跳过\r",
+											"    list.forEach(item =>{\r",
+											"        pm.expect(item).to.include.keys(['buName','buAlias','customerName','totalArea','createdTime']);\r",
+											"    });\r",
+											"});"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"pageSize\": 10,\r\n  \"current\": 1,\r\n  \"buNames\": [],\r\n  \"buNameArr\": [],\r\n  \"buAlias\": \"\",\r\n  \"spaceType\": \"S2_BUILDING\",\r\n  \"parentId\": \"1170015294115332540\",\r\n  \"projectId\": \"1145376489156699822\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}{{yw}}2d/space/s2/list/building",
+									"host": [
+										"{{url}}{{yw}}2d"
+									],
+									"path": [
+										"space",
+										"s2",
+										"list",
+										"building"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "系统管理",
+			"item": [
+				{
+					"name": "新建字典",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "content-type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"id\": \"\",\r\n  \"itemCode\": \"1\",\r\n  \"itemName\": \"测试\",\r\n  \"status\": \"0\",\r\n  \"attributesRoList\": [],\r\n  \"parentId\": \"1\"\r\n}"
+						},
+						"url": {
+							"raw": "{{url}}{{yw}}common-server/dictionary/add",
+							"host": [
+								"{{url}}{{yw}}common-server"
+							],
+							"path": [
+								"dictionary",
+								"add"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}

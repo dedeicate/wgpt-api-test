@@ -1,0 +1,956 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="物管平台" tests="38" time="1.655">
+  <testsuite name="登录 / 初始化登录" id="87ba45fa-7fc3-446f-911d-cc7a8a76c1fb" timestamp="2025-11-16T07:57:48.191Z" tests="1" failures="0" errors="0" time="0.176">
+    <testcase name="登录初始化验证" time="0.176" classname=""/>
+  </testsuite>
+  <testsuite name="登录 / 用户登录-正常流程" id="4baad384-5c46-4a3f-92e2-95e600d18170" timestamp="2025-11-16T07:57:48.191Z" tests="2" failures="0" errors="0" time="0.053">
+    <testcase name="Status code is 200" time="0.053" classname=""/>
+    <testcase name="登录成功" time="0.053" classname=""/>
+  </testsuite>
+  <testsuite name="登录 / 用户登录-异常流程" id="21fe8380-d2e7-45ce-8a7c-532a77e88b43" timestamp="2025-11-16T07:57:48.191Z" tests="2" failures="0" errors="0" time="0.056">
+    <testcase name="Status code is 200" time="0.056" classname=""/>
+    <testcase name="登录失败" time="0.056" classname=""/>
+  </testsuite>
+  <testsuite name="登录 / 退出登录" id="7dd9584a-b9b3-45fc-858b-71fc91d9b031" timestamp="2025-11-16T07:57:48.191Z" tests="2" failures="0" errors="0" time="0.045">
+    <testcase name="Status code is 200" time="0.045" classname=""/>
+    <testcase name="退出登录成功" time="0.045" classname=""/>
+  </testsuite>
+  <testsuite name="项目管理 / 项目档案 / 项目统计" id="6a6355e8-e4f6-47ae-9075-5665b9f87a24" timestamp="2025-11-16T07:57:48.191Z" tests="4" failures="4" errors="0" time="0.032">
+    <testcase name="Status code is 200" time="0.032" classname="">
+      <failure type="AssertionFailure" message="expected response to have status code 200 but got 401">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 项目档案 / 项目统计.]]>
+        <![CDATA[Test description: Status code is 200.]]>
+        <![CDATA[Error message: expected response to have status code 200 but got 401.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 200 but got 401
+   at Object.eval sandbox-script.js:1:5).]]>
+      </failure>
+    </testcase>
+    <testcase name="项目统计成功" time="0.032" classname="">
+      <failure type="AssertionFailure" message="expected 401 to deeply equal '200'">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 项目档案 / 项目统计.]]>
+        <![CDATA[Test description: 项目统计成功.]]>
+        <![CDATA[Error message: expected 401 to deeply equal '200'.]]>
+        <![CDATA[Stacktrace: AssertionError: expected 401 to deeply equal '200'
+   at Object.eval sandbox-script.js:2:5).]]>
+      </failure>
+    </testcase>
+    <testcase name="验证数据字段完整" time="0.032" classname="">
+      <failure type="AssertionFailure" message="Cannot convert undefined or null to object">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 项目档案 / 项目统计.]]>
+        <![CDATA[Test description: 验证数据字段完整.]]>
+        <![CDATA[Error message: Cannot convert undefined or null to object.]]>
+        <![CDATA[Stacktrace: TypeError: Cannot convert undefined or null to object
+   at Object.eval sandbox-script.js:3:5).]]>
+      </failure>
+    </testcase>
+    <testcase name="验证数据正确性" time="0.032" classname="">
+      <failure type="AssertionFailure" message="Cannot read properties of undefined (reading 'takeOverProjectNum')">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 项目档案 / 项目统计.]]>
+        <![CDATA[Test description: 验证数据正确性.]]>
+        <![CDATA[Error message: Cannot read properties of undefined (reading 'takeOverProjectNum').]]>
+        <![CDATA[Stacktrace: TypeError: Cannot read properties of undefined (reading 'takeOverProjectNum')
+   at Object.eval sandbox-script.js:4:5).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="项目管理 / 项目档案 / 获取树" id="4c1d4179-7ab8-4427-86c7-aa63f9fd192e" timestamp="2025-11-16T07:57:48.191Z" tests="2" failures="2" errors="0" time="0.032">
+    <testcase name="树形接口响应正常" time="0.032" classname="">
+      <failure type="AssertionFailure" message="expected response to have status code 200 but got 401">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 项目档案 / 获取树.]]>
+        <![CDATA[Test description: 树形接口响应正常.]]>
+        <![CDATA[Error message: expected response to have status code 200 but got 401.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 200 but got 401
+   at Object.eval sandbox-script.js:1:6).]]>
+      </failure>
+    </testcase>
+    <testcase name="验证树形数据结构完整" time="0.032" classname="">
+      <failure type="AssertionFailure" message="Cannot read properties of undefined (reading 'forEach')">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 项目档案 / 获取树.]]>
+        <![CDATA[Test description: 验证树形数据结构完整.]]>
+        <![CDATA[Error message: Cannot read properties of undefined (reading 'forEach').]]>
+        <![CDATA[Stacktrace: TypeError: Cannot read properties of undefined (reading 'forEach')
+   at Object.eval sandbox-script.js:2:6).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="项目管理 / 项目档案 / 查询所有项目列表" id="9639b5cb-16a4-42c2-a43a-4226e92c8ec1" timestamp="2025-11-16T07:57:48.191Z" tests="2" failures="2" errors="1" time="0.037">
+    <system-err>
+      <![CDATA[Iteration: 0
+
+---
+testScriptError: Cannot read properties of undefined (reading 'list')
+---
+]]>
+    </system-err>
+    <testcase name="状态码验证" time="0.037" classname="">
+      <failure type="AssertionFailure" message="expected response to have status code 200 but got 401">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 项目档案 / 查询所有项目列表.]]>
+        <![CDATA[Test description: 状态码验证.]]>
+        <![CDATA[Error message: expected response to have status code 200 but got 401.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 200 but got 401
+   at Object.eval sandbox-script.js:1:7).]]>
+      </failure>
+    </testcase>
+    <testcase name="列表结构验证" time="0.037" classname="">
+      <failure type="AssertionFailure" message="Cannot read properties of undefined (reading 'list')">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 项目档案 / 查询所有项目列表.]]>
+        <![CDATA[Test description: 列表结构验证.]]>
+        <![CDATA[Error message: Cannot read properties of undefined (reading 'list').]]>
+        <![CDATA[Stacktrace: TypeError: Cannot read properties of undefined (reading 'list')
+   at Object.eval sandbox-script.js:2:7).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="项目管理 / 项目档案 / 单条件查询" id="3f54c3c6-d23a-4026-b64b-041140598e5f" timestamp="2025-11-16T07:57:48.191Z" tests="2" failures="2" errors="0" time="0.037">
+    <testcase name="状态码验证" time="0.037" classname="">
+      <failure type="AssertionFailure" message="expected response to have status code 200 but got 401">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 项目档案 / 单条件查询.]]>
+        <![CDATA[Test description: 状态码验证.]]>
+        <![CDATA[Error message: expected response to have status code 200 but got 401.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 200 but got 401
+   at Object.eval sandbox-script.js:1:8).]]>
+      </failure>
+    </testcase>
+    <testcase name="验证返回结果都是满足条件的项目" time="0.037" classname="">
+      <failure type="AssertionFailure" message="Cannot read properties of undefined (reading 'list')">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 项目档案 / 单条件查询.]]>
+        <![CDATA[Test description: 验证返回结果都是满足条件的项目.]]>
+        <![CDATA[Error message: Cannot read properties of undefined (reading 'list').]]>
+        <![CDATA[Stacktrace: TypeError: Cannot read properties of undefined (reading 'list')
+   at Object.eval sandbox-script.js:2:8).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="项目管理 / 项目档案 / 多条件查询" id="e23e39bb-c7ac-48d0-9e89-3216d77a0a26" timestamp="2025-11-16T07:57:48.191Z" tests="2" failures="2" errors="0" time="0.043">
+    <testcase name="状态码验证" time="0.043" classname="">
+      <failure type="AssertionFailure" message="expected response to have status code 200 but got 401">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 项目档案 / 多条件查询.]]>
+        <![CDATA[Test description: 状态码验证.]]>
+        <![CDATA[Error message: expected response to have status code 200 but got 401.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 200 but got 401
+   at Object.eval sandbox-script.js:1:9).]]>
+      </failure>
+    </testcase>
+    <testcase name="验证返回结果都是满足条件的项目" time="0.043" classname="">
+      <failure type="AssertionFailure" message="Cannot read properties of undefined (reading 'list')">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 项目档案 / 多条件查询.]]>
+        <![CDATA[Test description: 验证返回结果都是满足条件的项目.]]>
+        <![CDATA[Error message: Cannot read properties of undefined (reading 'list').]]>
+        <![CDATA[Stacktrace: TypeError: Cannot read properties of undefined (reading 'list')
+   at Object.eval sandbox-script.js:2:9).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="项目管理 / 项目档案 / 项目详情" id="31020372-a8ca-4905-9e43-ac0ec1982cce" timestamp="2025-11-16T07:57:48.191Z" tests="1" failures="1" errors="0" time="0.035">
+    <testcase name="详情接口验证" time="0.035" classname="">
+      <failure type="AssertionFailure" message="expected response to have status code 200 but got 401">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 项目档案 / 项目详情.]]>
+        <![CDATA[Test description: 详情接口验证.]]>
+        <![CDATA[Error message: expected response to have status code 200 but got 401.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 200 but got 401
+   at Object.eval sandbox-script.js:1:10).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="项目管理 / 模板配置 / 初始化项目模板列表" id="05fb5813-d2c5-49e8-8d26-3ec74b1c8fd7" timestamp="2025-11-16T07:57:48.191Z" tests="2" failures="2" errors="0" time="0.034">
+    <testcase name="状态码验证" time="0.034" classname="">
+      <failure type="AssertionFailure" message="expected response to have status code 200 but got 401">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 模板配置 / 初始化项目模板列表.]]>
+        <![CDATA[Test description: 状态码验证.]]>
+        <![CDATA[Error message: expected response to have status code 200 but got 401.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 200 but got 401
+   at Object.eval sandbox-script.js:1:11).]]>
+      </failure>
+    </testcase>
+    <testcase name="列表结构验证" time="0.034" classname="">
+      <failure type="AssertionFailure" message="Cannot read properties of undefined (reading 'dictionaryItemAttributes')">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 模板配置 / 初始化项目模板列表.]]>
+        <![CDATA[Test description: 列表结构验证.]]>
+        <![CDATA[Error message: Cannot read properties of undefined (reading 'dictionaryItemAttributes').]]>
+        <![CDATA[Stacktrace: TypeError: Cannot read properties of undefined (reading 'dictionaryItemAttributes')
+   at Object.eval sandbox-script.js:2:11).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="项目管理 / 模板配置 / 重置\查询所有模板" id="2cacd0bd-3d12-4489-9bba-b70f9dba464b" timestamp="2025-11-16T07:57:48.191Z" tests="3" failures="3" errors="0" time="0.038">
+    <testcase name="状态码验证" time="0.038" classname="">
+      <failure type="AssertionFailure" message="expected response to have status code 200 but got 401">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 模板配置 / 重置\查询所有模板.]]>
+        <![CDATA[Test description: 状态码验证.]]>
+        <![CDATA[Error message: expected response to have status code 200 but got 401.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 200 but got 401
+   at Object.eval sandbox-script.js:1:12).]]>
+      </failure>
+    </testcase>
+    <testcase name="列表结构验证" time="0.038" classname="">
+      <failure type="AssertionFailure" message="Cannot read properties of undefined (reading 'list')">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 模板配置 / 重置\查询所有模板.]]>
+        <![CDATA[Test description: 列表结构验证.]]>
+        <![CDATA[Error message: Cannot read properties of undefined (reading 'list').]]>
+        <![CDATA[Stacktrace: TypeError: Cannot read properties of undefined (reading 'list')
+   at Object.eval sandbox-script.js:2:12).]]>
+      </failure>
+    </testcase>
+    <testcase name="模板项字段验证" time="0.038" classname="">
+      <failure type="AssertionFailure" message="Cannot read properties of undefined (reading 'list')">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 模板配置 / 重置\查询所有模板.]]>
+        <![CDATA[Test description: 模板项字段验证.]]>
+        <![CDATA[Error message: Cannot read properties of undefined (reading 'list').]]>
+        <![CDATA[Stacktrace: TypeError: Cannot read properties of undefined (reading 'list')
+   at Object.eval sandbox-script.js:3:12).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="项目管理 / 模板配置 / 适用业态查询" id="85cf2146-6da2-468c-8062-c9119cb925e4" timestamp="2025-11-16T07:57:48.191Z" tests="3" failures="3" errors="0" time="0.035">
+    <testcase name="状态码验证" time="0.035" classname="">
+      <failure type="AssertionFailure" message="expected response to have status code 200 but got 401">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 模板配置 / 适用业态查询.]]>
+        <![CDATA[Test description: 状态码验证.]]>
+        <![CDATA[Error message: expected response to have status code 200 but got 401.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 200 but got 401
+   at Object.eval sandbox-script.js:1:13).]]>
+      </failure>
+    </testcase>
+    <testcase name="业态筛选匹配验证" time="0.035" classname="">
+      <failure type="AssertionFailure" message="Cannot read properties of undefined (reading 'list')">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 模板配置 / 适用业态查询.]]>
+        <![CDATA[Test description: 业态筛选匹配验证.]]>
+        <![CDATA[Error message: Cannot read properties of undefined (reading 'list').]]>
+        <![CDATA[Stacktrace: TypeError: Cannot read properties of undefined (reading 'list')
+   at Object.eval sandbox-script.js:2:13).]]>
+      </failure>
+    </testcase>
+    <testcase name="模板名称筛选匹配验证" time="0.035" classname="">
+      <failure type="AssertionFailure" message="Cannot read properties of undefined (reading 'list')">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 模板配置 / 适用业态查询.]]>
+        <![CDATA[Test description: 模板名称筛选匹配验证.]]>
+        <![CDATA[Error message: Cannot read properties of undefined (reading 'list').]]>
+        <![CDATA[Stacktrace: TypeError: Cannot read properties of undefined (reading 'list')
+   at Object.eval sandbox-script.js:3:13).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="项目管理 / 模板配置 / 模板名称查询" id="14e8312d-8309-4f9b-a2ef-192d0813fb12" timestamp="2025-11-16T07:57:48.191Z" tests="3" failures="3" errors="0" time="0.030">
+    <testcase name="状态码验证" time="0.030" classname="">
+      <failure type="AssertionFailure" message="expected response to have status code 200 but got 401">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 模板配置 / 模板名称查询.]]>
+        <![CDATA[Test description: 状态码验证.]]>
+        <![CDATA[Error message: expected response to have status code 200 but got 401.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 200 but got 401
+   at Object.eval sandbox-script.js:1:14).]]>
+      </failure>
+    </testcase>
+    <testcase name="业态筛选匹配验证" time="0.030" classname="">
+      <failure type="AssertionFailure" message="Cannot read properties of undefined (reading 'list')">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 模板配置 / 模板名称查询.]]>
+        <![CDATA[Test description: 业态筛选匹配验证.]]>
+        <![CDATA[Error message: Cannot read properties of undefined (reading 'list').]]>
+        <![CDATA[Stacktrace: TypeError: Cannot read properties of undefined (reading 'list')
+   at Object.eval sandbox-script.js:2:14).]]>
+      </failure>
+    </testcase>
+    <testcase name="模板名称筛选匹配验证" time="0.030" classname="">
+      <failure type="AssertionFailure" message="Cannot read properties of undefined (reading 'list')">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 模板配置 / 模板名称查询.]]>
+        <![CDATA[Test description: 模板名称筛选匹配验证.]]>
+        <![CDATA[Error message: Cannot read properties of undefined (reading 'list').]]>
+        <![CDATA[Stacktrace: TypeError: Cannot read properties of undefined (reading 'list')
+   at Object.eval sandbox-script.js:3:14).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="项目管理 / 模板配置 / 多条件查询" id="64d3e200-423a-4fa4-b524-1803ba05df8a" timestamp="2025-11-16T07:57:48.191Z" tests="3" failures="3" errors="0" time="0.045">
+    <testcase name="状态码验证" time="0.045" classname="">
+      <failure type="AssertionFailure" message="expected response to have status code 200 but got 401">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 模板配置 / 多条件查询.]]>
+        <![CDATA[Test description: 状态码验证.]]>
+        <![CDATA[Error message: expected response to have status code 200 but got 401.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 200 but got 401
+   at Object.eval sandbox-script.js:1:15).]]>
+      </failure>
+    </testcase>
+    <testcase name="业态筛选匹配验证" time="0.045" classname="">
+      <failure type="AssertionFailure" message="Cannot read properties of undefined (reading 'list')">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 模板配置 / 多条件查询.]]>
+        <![CDATA[Test description: 业态筛选匹配验证.]]>
+        <![CDATA[Error message: Cannot read properties of undefined (reading 'list').]]>
+        <![CDATA[Stacktrace: TypeError: Cannot read properties of undefined (reading 'list')
+   at Object.eval sandbox-script.js:2:15).]]>
+      </failure>
+    </testcase>
+    <testcase name="模板名称筛选匹配验证" time="0.045" classname="">
+      <failure type="AssertionFailure" message="Cannot read properties of undefined (reading 'list')">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 模板配置 / 多条件查询.]]>
+        <![CDATA[Test description: 模板名称筛选匹配验证.]]>
+        <![CDATA[Error message: Cannot read properties of undefined (reading 'list').]]>
+        <![CDATA[Stacktrace: TypeError: Cannot read properties of undefined (reading 'list')
+   at Object.eval sandbox-script.js:3:15).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="项目管理 / 模板配置 / 新增" id="2249605b-f4b4-44c8-87a3-f81588914ea0" timestamp="2025-11-16T07:57:48.191Z" tests="1" failures="1" errors="0" time="0.057">
+    <testcase name="状态码验证" time="0.057" classname="">
+      <failure type="AssertionFailure" message="expected response to have status code 200 but got 401">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 模板配置 / 新增.]]>
+        <![CDATA[Test description: 状态码验证.]]>
+        <![CDATA[Error message: expected response to have status code 200 but got 401.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 200 but got 401
+   at Object.eval sandbox-script.js:1:16).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="项目管理 / 模板配置 / 编辑/更新" id="09de1af6-5986-40d0-8260-a053213a0f63" timestamp="2025-11-16T07:57:48.191Z" tests="2" failures="2" errors="0" time="0.053">
+    <testcase name="状态码验证" time="0.053" classname="">
+      <failure type="AssertionFailure" message="expected response to have status code 200 but got 401">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 模板配置 / 编辑/更新.]]>
+        <![CDATA[Test description: 状态码验证.]]>
+        <![CDATA[Error message: expected response to have status code 200 but got 401.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 200 but got 401
+   at Object.eval sandbox-script.js:1:17).]]>
+      </failure>
+    </testcase>
+    <testcase name="前后id验证" time="0.053" classname="">
+      <failure type="AssertionFailure" message="expected null to deeply equal undefined">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 模板配置 / 编辑/更新.]]>
+        <![CDATA[Test description: 前后id验证.]]>
+        <![CDATA[Error message: expected null to deeply equal undefined.]]>
+        <![CDATA[Stacktrace: AssertionError: expected null to deeply equal undefined
+   at Object.eval sandbox-script.js:2:17).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="项目管理 / 模板配置 / 新增-业态" id="ed45effb-2a30-4143-95e1-adad33b49f1b" timestamp="2025-11-16T07:57:48.191Z" tests="1" failures="1" errors="0" time="0.050">
+    <testcase name="状态码验证" time="0.050" classname="">
+      <failure type="AssertionFailure" message="expected response to have status code 200 but got 401">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 模板配置 / 新增-业态.]]>
+        <![CDATA[Test description: 状态码验证.]]>
+        <![CDATA[Error message: expected response to have status code 200 but got 401.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 200 but got 401
+   at Object.eval sandbox-script.js:1:18).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="项目管理 / 模板配置 / 新增-档案模板已存在" id="7af3e725-be77-439f-ac8a-05b4a9cdb947" timestamp="2025-11-16T07:57:48.191Z" tests="1" failures="1" errors="0" time="0.048">
+    <testcase name="状态码验证" time="0.048" classname="">
+      <failure type="AssertionFailure" message="expected response to have status code 200 but got 401">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 模板配置 / 新增-档案模板已存在.]]>
+        <![CDATA[Test description: 状态码验证.]]>
+        <![CDATA[Error message: expected response to have status code 200 but got 401.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 200 but got 401
+   at Object.eval sandbox-script.js:1:19).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="项目管理 / 模板配置 / 新增-所选业态已经被其他模板使用" id="91f29179-ae65-4412-b434-c75dd4f3d5bd" timestamp="2025-11-16T07:57:48.191Z" tests="1" failures="1" errors="0" time="0.051">
+    <testcase name="状态码验证" time="0.051" classname="">
+      <failure type="AssertionFailure" message="expected response to have status code 200 but got 401">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 模板配置 / 新增-所选业态已经被其他模板使用.]]>
+        <![CDATA[Test description: 状态码验证.]]>
+        <![CDATA[Error message: expected response to have status code 200 but got 401.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 200 but got 401
+   at Object.eval sandbox-script.js:1:20).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="项目管理 / 模板配置 / 删除" id="413fb503-62a9-467a-bbe0-ecd2aaa7d41f" timestamp="2025-11-16T07:57:48.191Z" tests="1" failures="1" errors="0" time="0.032">
+    <testcase name="状态码验证" time="0.032" classname="">
+      <failure type="AssertionFailure" message="expected response to have status code 200 but got 401">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 模板配置 / 删除.]]>
+        <![CDATA[Test description: 状态码验证.]]>
+        <![CDATA[Error message: expected response to have status code 200 but got 401.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 200 but got 401
+   at Object.eval sandbox-script.js:1:21).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="项目管理 / 客户档案 / 项目视角 / 户位详情 / 获取报事工单列表" id="8d924ff7-d872-47bf-a01a-3689e601b896" timestamp="2025-11-16T07:57:48.191Z" tests="4" failures="4" errors="0" time="0.037">
+    <testcase name="状态码验证" time="0.037" classname="">
+      <failure type="AssertionFailure" message="expected response to have status code 200 but got 401">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 客户档案 / 项目视角 / 户位详情 / 获取报事工单列表.]]>
+        <![CDATA[Test description: 状态码验证.]]>
+        <![CDATA[Error message: expected response to have status code 200 but got 401.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 200 but got 401
+   at Object.eval sandbox-script.js:1:22).]]>
+      </failure>
+    </testcase>
+    <testcase name="列表结构验证" time="0.037" classname="">
+      <failure type="AssertionFailure" message="Cannot read properties of undefined (reading 'list')">
+        <![CDATA[Failed 2 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 客户档案 / 项目视角 / 户位详情 / 获取报事工单列表.]]>
+        <![CDATA[Test description: 列表结构验证.]]>
+        <![CDATA[Error message: Cannot read properties of undefined (reading 'list').]]>
+        <![CDATA[Stacktrace: TypeError: Cannot read properties of undefined (reading 'list')
+   at Object.eval sandbox-script.js:2:22).]]>
+      </failure>
+    </testcase>
+    <testcase name="列表项字段验证" time="0.037" classname="">
+      <failure type="AssertionFailure" message="Cannot read properties of undefined (reading 'list')">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 客户档案 / 项目视角 / 户位详情 / 获取报事工单列表.]]>
+        <![CDATA[Test description: 列表项字段验证.]]>
+        <![CDATA[Error message: Cannot read properties of undefined (reading 'list').]]>
+        <![CDATA[Stacktrace: TypeError: Cannot read properties of undefined (reading 'list')
+   at Object.eval sandbox-script.js:4:22).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="项目管理 / 客户档案 / 项目视角 / 户位详情 / 获取投诉工单列表" id="53a22417-bcac-4dcf-818b-7a279f36aeaa" timestamp="2025-11-16T07:57:48.191Z" tests="3" failures="3" errors="0" time="0.033">
+    <testcase name="状态码验证" time="0.033" classname="">
+      <failure type="AssertionFailure" message="expected response to have status code 200 but got 401">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 客户档案 / 项目视角 / 户位详情 / 获取投诉工单列表.]]>
+        <![CDATA[Test description: 状态码验证.]]>
+        <![CDATA[Error message: expected response to have status code 200 but got 401.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 200 but got 401
+   at Object.eval sandbox-script.js:1:23).]]>
+      </failure>
+    </testcase>
+    <testcase name="列表结构验证" time="0.033" classname="">
+      <failure type="AssertionFailure" message="expected undefined to be an array">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 客户档案 / 项目视角 / 户位详情 / 获取投诉工单列表.]]>
+        <![CDATA[Test description: 列表结构验证.]]>
+        <![CDATA[Error message: expected undefined to be an array.]]>
+        <![CDATA[Stacktrace: AssertionError: expected undefined to be an array
+   at Object.eval sandbox-script.js:2:23).]]>
+      </failure>
+    </testcase>
+    <testcase name="列表项字段验证" time="0.033" classname="">
+      <failure type="AssertionFailure" message="Cannot read properties of undefined (reading 'forEach')">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 客户档案 / 项目视角 / 户位详情 / 获取投诉工单列表.]]>
+        <![CDATA[Test description: 列表项字段验证.]]>
+        <![CDATA[Error message: Cannot read properties of undefined (reading 'forEach').]]>
+        <![CDATA[Stacktrace: TypeError: Cannot read properties of undefined (reading 'forEach')
+   at Object.eval sandbox-script.js:3:23).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="项目管理 / 客户档案 / 项目视角 / 户位详情 / 获取空间信息" id="a85955f2-4e15-4496-a8aa-e39dc8c70837" timestamp="2025-11-16T07:57:48.191Z" tests="0" failures="0" errors="0" time="0.045"/>
+  <testsuite name="项目管理 / 客户档案 / 项目视角 / 户位详情 / 获取房间客户信息" id="c8efd861-efa3-4cdc-bd46-8124e6ac2501" timestamp="2025-11-16T07:57:48.191Z" tests="3" failures="3" errors="0" time="0.037">
+    <testcase name="状态码验证" time="0.037" classname="">
+      <failure type="AssertionFailure" message="expected response to have status code 200 but got 401">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 客户档案 / 项目视角 / 户位详情 / 获取房间客户信息.]]>
+        <![CDATA[Test description: 状态码验证.]]>
+        <![CDATA[Error message: expected response to have status code 200 but got 401.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 200 but got 401
+   at Object.eval sandbox-script.js:1:25).]]>
+      </failure>
+    </testcase>
+    <testcase name="列表结构验证" time="0.037" classname="">
+      <failure type="AssertionFailure" message="expected undefined to be an array">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 客户档案 / 项目视角 / 户位详情 / 获取房间客户信息.]]>
+        <![CDATA[Test description: 列表结构验证.]]>
+        <![CDATA[Error message: expected undefined to be an array.]]>
+        <![CDATA[Stacktrace: AssertionError: expected undefined to be an array
+   at Object.eval sandbox-script.js:2:25).]]>
+      </failure>
+    </testcase>
+    <testcase name="列表项字段验证" time="0.037" classname="">
+      <failure type="AssertionFailure" message="Cannot read properties of undefined (reading 'forEach')">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 客户档案 / 项目视角 / 户位详情 / 获取房间客户信息.]]>
+        <![CDATA[Test description: 列表项字段验证.]]>
+        <![CDATA[Error message: Cannot read properties of undefined (reading 'forEach').]]>
+        <![CDATA[Stacktrace: TypeError: Cannot read properties of undefined (reading 'forEach')
+   at Object.eval sandbox-script.js:3:25).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="项目管理 / 客户档案 / 项目视角 / 获取项目视图" id="d7efb10c-cde6-40db-8ef4-36e93e0b5241" timestamp="2025-11-16T07:57:48.191Z" tests="1" failures="1" errors="0" time="0.032">
+    <testcase name="状态码验证" time="0.032" classname="">
+      <failure type="AssertionFailure" message="expected response to have status code 200 but got 401">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 客户档案 / 项目视角 / 获取项目视图.]]>
+        <![CDATA[Test description: 状态码验证.]]>
+        <![CDATA[Error message: expected response to have status code 200 but got 401.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 200 but got 401
+   at Object.eval sandbox-script.js:1:26).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="项目管理 / 客户档案 / 项目视角 / 项目切换" id="5303d145-74ec-4bb5-92a9-6fc5cd4ceb1d" timestamp="2025-11-16T07:57:48.191Z" tests="1" failures="1" errors="0" time="0.036">
+    <testcase name="状态码验证" time="0.036" classname="">
+      <failure type="AssertionFailure" message="expected response to have status code 200 but got 401">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 客户档案 / 项目视角 / 项目切换.]]>
+        <![CDATA[Test description: 状态码验证.]]>
+        <![CDATA[Error message: expected response to have status code 200 but got 401.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 200 but got 401
+   at Object.eval sandbox-script.js:1:27).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="项目管理 / 客户档案 / 项目视角 / 户位档案查询" id="7725dec3-97e9-411d-8388-c83a2eb6a29e" timestamp="2025-11-16T07:57:48.191Z" tests="4" failures="4" errors="0" time="0.038">
+    <testcase name="状态码验证" time="0.038" classname="">
+      <failure type="AssertionFailure" message="expected response to have status code 200 but got 401">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 客户档案 / 项目视角 / 户位档案查询.]]>
+        <![CDATA[Test description: 状态码验证.]]>
+        <![CDATA[Error message: expected response to have status code 200 but got 401.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 200 but got 401
+   at Object.eval sandbox-script.js:1:28).]]>
+      </failure>
+    </testcase>
+    <testcase name="列表结构验证" time="0.038" classname="">
+      <failure type="AssertionFailure" message="Cannot read properties of undefined (reading 'list')">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 客户档案 / 项目视角 / 户位档案查询.]]>
+        <![CDATA[Test description: 列表结构验证.]]>
+        <![CDATA[Error message: Cannot read properties of undefined (reading 'list').]]>
+        <![CDATA[Stacktrace: TypeError: Cannot read properties of undefined (reading 'list')
+   at Object.eval sandbox-script.js:2:28).]]>
+      </failure>
+    </testcase>
+    <testcase name="列表项字段验证" time="0.038" classname="">
+      <failure type="AssertionFailure" message="Cannot read properties of undefined (reading 'list')">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 客户档案 / 项目视角 / 户位档案查询.]]>
+        <![CDATA[Test description: 列表项字段验证.]]>
+        <![CDATA[Error message: Cannot read properties of undefined (reading 'list').]]>
+        <![CDATA[Stacktrace: TypeError: Cannot read properties of undefined (reading 'list')
+   at Object.eval sandbox-script.js:3:28).]]>
+      </failure>
+    </testcase>
+    <testcase name="房间名筛选验证" time="0.038" classname="">
+      <failure type="AssertionFailure" message="Cannot read properties of undefined (reading 'list')">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 客户档案 / 项目视角 / 户位档案查询.]]>
+        <![CDATA[Test description: 房间名筛选验证.]]>
+        <![CDATA[Error message: Cannot read properties of undefined (reading 'list').]]>
+        <![CDATA[Stacktrace: TypeError: Cannot read properties of undefined (reading 'list')
+   at Object.eval sandbox-script.js:4:28).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="项目管理 / 客户档案 / 重置/查询所有用户档案列表" id="e8fe75b9-e7bb-4a05-a2b2-10f1c0b3e125" timestamp="2025-11-16T07:57:48.191Z" tests="2" failures="2" errors="0" time="0.037">
+    <testcase name="状态码验证" time="0.037" classname="">
+      <failure type="AssertionFailure" message="expected response to have status code 200 but got 401">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 客户档案 / 重置/查询所有用户档案列表.]]>
+        <![CDATA[Test description: 状态码验证.]]>
+        <![CDATA[Error message: expected response to have status code 200 but got 401.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 200 but got 401
+   at Object.eval sandbox-script.js:1:29).]]>
+      </failure>
+    </testcase>
+    <testcase name="列表结构验证" time="0.037" classname="">
+      <failure type="AssertionFailure" message="Cannot read properties of undefined (reading 'list')">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 客户档案 / 重置/查询所有用户档案列表.]]>
+        <![CDATA[Test description: 列表结构验证.]]>
+        <![CDATA[Error message: Cannot read properties of undefined (reading 'list').]]>
+        <![CDATA[Stacktrace: TypeError: Cannot read properties of undefined (reading 'list')
+   at Object.eval sandbox-script.js:2:29).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="项目管理 / 客户档案 / 单查询所有用户档案列表" id="9e17bd08-dea0-443c-996c-352ed985c573" timestamp="2025-11-16T07:57:48.191Z" tests="6" failures="6" errors="0" time="0.035">
+    <testcase name="状态码验证" time="0.035" classname="">
+      <failure type="AssertionFailure" message="expected response to have status code 200 but got 401">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 客户档案 / 单查询所有用户档案列表.]]>
+        <![CDATA[Test description: 状态码验证.]]>
+        <![CDATA[Error message: expected response to have status code 200 but got 401.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 200 but got 401
+   at Object.eval sandbox-script.js:1:30).]]>
+      </failure>
+    </testcase>
+    <testcase name="用户名称筛选验证" time="0.035" classname="">
+      <failure type="AssertionFailure" message="Cannot read properties of undefined (reading 'list')">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 客户档案 / 单查询所有用户档案列表.]]>
+        <![CDATA[Test description: 用户名称筛选验证.]]>
+        <![CDATA[Error message: Cannot read properties of undefined (reading 'list').]]>
+        <![CDATA[Stacktrace: TypeError: Cannot read properties of undefined (reading 'list')
+   at Object.eval sandbox-script.js:2:30).]]>
+      </failure>
+    </testcase>
+    <testcase name="手机号码筛选验证" time="0.035" classname="">
+      <failure type="AssertionFailure" message="Cannot read properties of undefined (reading 'list')">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 客户档案 / 单查询所有用户档案列表.]]>
+        <![CDATA[Test description: 手机号码筛选验证.]]>
+        <![CDATA[Error message: Cannot read properties of undefined (reading 'list').]]>
+        <![CDATA[Stacktrace: TypeError: Cannot read properties of undefined (reading 'list')
+   at Object.eval sandbox-script.js:3:30).]]>
+      </failure>
+    </testcase>
+    <testcase name="客户ID筛选验证" time="0.035" classname="">
+      <failure type="AssertionFailure" message="Cannot read properties of undefined (reading 'list')">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 客户档案 / 单查询所有用户档案列表.]]>
+        <![CDATA[Test description: 客户ID筛选验证.]]>
+        <![CDATA[Error message: Cannot read properties of undefined (reading 'list').]]>
+        <![CDATA[Stacktrace: TypeError: Cannot read properties of undefined (reading 'list')
+   at Object.eval sandbox-script.js:4:30).]]>
+      </failure>
+    </testcase>
+    <testcase name="客户类型验证" time="0.035" classname="">
+      <failure type="AssertionFailure" message="Cannot read properties of undefined (reading 'list')">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 客户档案 / 单查询所有用户档案列表.]]>
+        <![CDATA[Test description: 客户类型验证.]]>
+        <![CDATA[Error message: Cannot read properties of undefined (reading 'list').]]>
+        <![CDATA[Stacktrace: TypeError: Cannot read properties of undefined (reading 'list')
+   at Object.eval sandbox-script.js:5:30).]]>
+      </failure>
+    </testcase>
+    <testcase name="客户状态验证" time="0.035" classname="">
+      <failure type="AssertionFailure" message="Cannot read properties of undefined (reading 'list')">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 客户档案 / 单查询所有用户档案列表.]]>
+        <![CDATA[Test description: 客户状态验证.]]>
+        <![CDATA[Error message: Cannot read properties of undefined (reading 'list').]]>
+        <![CDATA[Stacktrace: TypeError: Cannot read properties of undefined (reading 'list')
+   at Object.eval sandbox-script.js:6:30).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="项目管理 / 客户档案 / 获取客户模板字段列表" id="b2c80c14-c086-4efe-9ca2-fb9b1a02a536" timestamp="2025-11-16T07:57:48.191Z" tests="1" failures="1" errors="0" time="0.040">
+    <testcase name="状态码验证" time="0.040" classname="">
+      <failure type="AssertionFailure" message="expected response to have status code 200 but got 401">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 客户档案 / 获取客户模板字段列表.]]>
+        <![CDATA[Test description: 状态码验证.]]>
+        <![CDATA[Error message: expected response to have status code 200 but got 401.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 200 but got 401
+   at Object.eval sandbox-script.js:1:31).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="项目管理 / 客户档案 / 打开客户模板编辑页" id="96e95852-b27d-47f6-a708-03edaa1ceec8" timestamp="2025-11-16T07:57:48.191Z" tests="2" failures="2" errors="0" time="0.036">
+    <testcase name="状态码验证" time="0.036" classname="">
+      <failure type="AssertionFailure" message="expected response to have status code 200 but got 401">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 客户档案 / 打开客户模板编辑页.]]>
+        <![CDATA[Test description: 状态码验证.]]>
+        <![CDATA[Error message: expected response to have status code 200 but got 401.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 200 but got 401
+   at Object.eval sandbox-script.js:1:32).]]>
+      </failure>
+    </testcase>
+    <testcase name="id和name验证" time="0.036" classname="">
+      <failure type="AssertionFailure" message="Cannot read properties of undefined (reading 'id')">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 客户档案 / 打开客户模板编辑页.]]>
+        <![CDATA[Test description: id和name验证.]]>
+        <![CDATA[Error message: Cannot read properties of undefined (reading 'id').]]>
+        <![CDATA[Stacktrace: TypeError: Cannot read properties of undefined (reading 'id')
+   at Object.eval sandbox-script.js:2:32).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="项目管理 / 客户档案 / 保存客户模板" id="dec59781-568c-4068-bb27-0a576478b00a" timestamp="2025-11-16T07:57:48.191Z" tests="2" failures="2" errors="0" time="0.042">
+    <testcase name="状态码验证" time="0.042" classname="">
+      <failure type="AssertionFailure" message="expected response to have status code 200 but got 401">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 客户档案 / 保存客户模板.]]>
+        <![CDATA[Test description: 状态码验证.]]>
+        <![CDATA[Error message: expected response to have status code 200 but got 401.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 200 but got 401
+   at Object.eval sandbox-script.js:1:33).]]>
+      </failure>
+    </testcase>
+    <testcase name="前后id验证" time="0.042" classname="">
+      <failure type="AssertionFailure" message="expected undefined to deeply equal '1170687587640424246'">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 客户档案 / 保存客户模板.]]>
+        <![CDATA[Test description: 前后id验证.]]>
+        <![CDATA[Error message: expected undefined to deeply equal '1170687587640424246'.]]>
+        <![CDATA[Stacktrace: AssertionError: expected undefined to deeply equal '1170687587640424246'
+   at Object.eval sandbox-script.js:2:33).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="项目管理 / 客户档案 / 新增用户" id="e8377f84-f55b-4bbf-84bc-7ce4b444d84a" timestamp="2025-11-16T07:57:48.191Z" tests="1" failures="1" errors="0" time="0.044">
+    <testcase name="状态码验证" time="0.044" classname="">
+      <failure type="AssertionFailure" message="expected response to have status code 200 but got 401">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 客户档案 / 新增用户.]]>
+        <![CDATA[Test description: 状态码验证.]]>
+        <![CDATA[Error message: expected response to have status code 200 but got 401.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 200 but got 401
+   at Object.eval sandbox-script.js:1:34).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="项目管理 / 客户档案 / 新增用户-验证同名" id="1c569535-692e-40ec-a9cc-a039e8153a2d" timestamp="2025-11-16T07:57:48.191Z" tests="1" failures="1" errors="0" time="0.029">
+    <testcase name="状态码验证" time="0.029" classname="">
+      <failure type="AssertionFailure" message="expected response to have status code 200 but got 401">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 客户档案 / 新增用户-验证同名.]]>
+        <![CDATA[Test description: 状态码验证.]]>
+        <![CDATA[Error message: expected response to have status code 200 but got 401.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 200 but got 401
+   at Object.eval sandbox-script.js:1:35).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="项目管理 / 客户档案 / 多条件查询所有用户档案列表" id="fa516575-4e9f-494d-b2ae-92ab85835fe3" timestamp="2025-11-16T07:57:48.191Z" tests="6" failures="6" errors="0" time="0.037">
+    <testcase name="状态码验证" time="0.037" classname="">
+      <failure type="AssertionFailure" message="expected response to have status code 200 but got 401">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 客户档案 / 多条件查询所有用户档案列表.]]>
+        <![CDATA[Test description: 状态码验证.]]>
+        <![CDATA[Error message: expected response to have status code 200 but got 401.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 200 but got 401
+   at Object.eval sandbox-script.js:1:36).]]>
+      </failure>
+    </testcase>
+    <testcase name="用户名称筛选验证" time="0.037" classname="">
+      <failure type="AssertionFailure" message="Cannot read properties of undefined (reading 'list')">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 客户档案 / 多条件查询所有用户档案列表.]]>
+        <![CDATA[Test description: 用户名称筛选验证.]]>
+        <![CDATA[Error message: Cannot read properties of undefined (reading 'list').]]>
+        <![CDATA[Stacktrace: TypeError: Cannot read properties of undefined (reading 'list')
+   at Object.eval sandbox-script.js:2:36).]]>
+      </failure>
+    </testcase>
+    <testcase name="手机号码筛选验证" time="0.037" classname="">
+      <failure type="AssertionFailure" message="Cannot read properties of undefined (reading 'list')">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 客户档案 / 多条件查询所有用户档案列表.]]>
+        <![CDATA[Test description: 手机号码筛选验证.]]>
+        <![CDATA[Error message: Cannot read properties of undefined (reading 'list').]]>
+        <![CDATA[Stacktrace: TypeError: Cannot read properties of undefined (reading 'list')
+   at Object.eval sandbox-script.js:3:36).]]>
+      </failure>
+    </testcase>
+    <testcase name="客户ID筛选验证" time="0.037" classname="">
+      <failure type="AssertionFailure" message="Cannot read properties of undefined (reading 'list')">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 客户档案 / 多条件查询所有用户档案列表.]]>
+        <![CDATA[Test description: 客户ID筛选验证.]]>
+        <![CDATA[Error message: Cannot read properties of undefined (reading 'list').]]>
+        <![CDATA[Stacktrace: TypeError: Cannot read properties of undefined (reading 'list')
+   at Object.eval sandbox-script.js:4:36).]]>
+      </failure>
+    </testcase>
+    <testcase name="客户类型验证" time="0.037" classname="">
+      <failure type="AssertionFailure" message="Cannot read properties of undefined (reading 'list')">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 客户档案 / 多条件查询所有用户档案列表.]]>
+        <![CDATA[Test description: 客户类型验证.]]>
+        <![CDATA[Error message: Cannot read properties of undefined (reading 'list').]]>
+        <![CDATA[Stacktrace: TypeError: Cannot read properties of undefined (reading 'list')
+   at Object.eval sandbox-script.js:5:36).]]>
+      </failure>
+    </testcase>
+    <testcase name="客户状态验证" time="0.037" classname="">
+      <failure type="AssertionFailure" message="Cannot read properties of undefined (reading 'list')">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 客户档案 / 多条件查询所有用户档案列表.]]>
+        <![CDATA[Test description: 客户状态验证.]]>
+        <![CDATA[Error message: Cannot read properties of undefined (reading 'list').]]>
+        <![CDATA[Stacktrace: TypeError: Cannot read properties of undefined (reading 'list')
+   at Object.eval sandbox-script.js:6:36).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="项目管理 / 空间划分 / 楼栋列表查询" id="445cce81-ef0d-4413-8f8a-39f260ab2519" timestamp="2025-11-16T07:57:48.191Z" tests="2" failures="2" errors="0" time="0.037">
+    <testcase name="状态码验证" time="0.037" classname="">
+      <failure type="AssertionFailure" message="expected response to have status code 200 but got 401">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 空间划分 / 楼栋列表查询.]]>
+        <![CDATA[Test description: 状态码验证.]]>
+        <![CDATA[Error message: expected response to have status code 200 but got 401.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 200 but got 401
+   at Object.eval sandbox-script.js:1:37).]]>
+      </failure>
+    </testcase>
+    <testcase name="列表结构验证" time="0.037" classname="">
+      <failure type="AssertionFailure" message="Cannot read properties of undefined (reading 'list')">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f678e5cf-cd5d-4531-9ed1-a978755e3d33.]]>
+        <![CDATA[Collection name: 物管平台.]]>
+        <![CDATA[Request name: 项目管理 / 空间划分 / 楼栋列表查询.]]>
+        <![CDATA[Test description: 列表结构验证.]]>
+        <![CDATA[Error message: Cannot read properties of undefined (reading 'list').]]>
+        <![CDATA[Stacktrace: TypeError: Cannot read properties of undefined (reading 'list')
+   at Object.eval sandbox-script.js:2:37).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="系统管理 / 新建字典" id="3b4c1a79-7bd9-462d-8d4e-00450998d0fb" timestamp="2025-11-16T07:57:48.191Z" tests="0" failures="0" errors="0" time="0.041"/>
+</testsuites>

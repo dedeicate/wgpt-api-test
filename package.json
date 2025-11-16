@@ -1,0 +1,13 @@
+{
+  "name": "物管平台接口测试",
+  "scripts": {
+    "test": "newman run collection/物管平台.postman_collection.json -e environment/物管平台测试环境.postman_environment.json -r cli,html,junit --reporter-html-export reports/wgpt-html-report.html --reporter-junit-export reports/wgpt-junit-report.xml --suppress-exit-code",
+    
+    "test-with-cookie": "newman run collection/物管平台.postman_collection.json -e environment/物管平台测试环境.postman_environment.json -r cli,html,junit --reporter-html-export reports/wgpt-html-report.html --reporter-junit-export reports/wgpt-junit-report.xml --suppress-exit-code --cookie-jar cookies.txt"
+  },
+  "devDependencies": {
+    "newman": "",
+    "newman-reporter-html": "",
+    "newman-reporter-junitfull": ""
+  }
+}
